@@ -24,28 +24,43 @@ The generated 1950×700 image was visually compared with the previous finished c
 
 A separate demonstration tool shows the possibility of applying additional processing to an already generated cover. It is not part of the standard build process and never overwrites the source image. The project is not yet a general-purpose editor; the example configuration documents one established diagonal-panel layout.
 
-### 📂 Main repository structure
+### Repository structure
 
-```text
+<pre>
 [techlab-hackaday-cover]
-├── .github/                 # GitHub Actions settings and workflows
-├── assets/                  # Source photographs and background images
-├── config/                  # YAML configurations for covers and optional processing
-├── docs/                    # YAML configuration reference
-├── examples/                # Reusable YAML examples with placeholder paths
-├── experiments/             # Preserved standalone experiments
-├── output/                  # Generated images
-├── scripts/                 # Commands for building and optionally enhancing covers
-├── src/                     # Image-processing package source code
-├── tests/                   # Automated checks
-│
-├── .gitignore               # Git ignore rules
-├── LICENSE                  # Project license (CC BY 4.0)
-├── README.md                # Main project and repository documentation
-├── README.en.md             # English README
-└── requirements.txt         # Python dependencies
-```
+├── 📂 <a href=".github/workflows/">.github/workflows/</a>       # GitHub Actions workflows
+├── 📂 <a href="assets/">assets/</a>
+│   ├── 📂 <a href="assets/source/">source/</a>                 # Source photographs used to build covers
+│   ├── 📂 <a href="assets/background/">background/</a>           # Background images
+│   └── 📂 <a href="assets/reference/">reference/</a>             # References, working materials, and image sources
+├── 📂 <a href="config/">config/</a>                             # Main YAML configurations
+├── 📂 <a href="docs/">docs/</a>                                 # Technical documentation
+├── 📂 <a href="examples/configs/">examples/configs/</a>           # Example YAML configurations
+├── 📂 <a href="experiments/legacy/">experiments/legacy/</a>         # Archived experimental scripts
+├── 📂 <a href="output/">output/</a>                             # Build and processing results
+├── 📂 <a href="scripts/">scripts/</a>                           # Build and processing entry-point scripts
+├── 📂 <a href="src/hackaday_cover/">src/hackaday_cover/</a>         # Python package source code
+├── 📂 <a href="tests/">tests/</a>                               # Automated tests
+├── 📄 <a href="README.md">README.md</a>                         # Main documentation in Russian
+├── 📄 <a href="README.en.md">README.en.md</a>                   # Documentation in English
+├── 📄 <a href="LICENSE">LICENSE</a>                             # Project license
+└── 📄 <a href="requirements.txt">requirements.txt</a>             # Python dependencies
+</pre>
 
+#### Directory purposes
+
+* **`.github/workflows/`** — GitHub Actions workflows. `hackaday-cover.yml` installs dependencies, runs tests, builds the cover, verifies the output, and publishes the generated image to the repository when it has changed.
+* **`assets/source/`** — Source photographs used as panels when building a cover.
+* **`assets/background/`** — Background images referenced by cover configurations.
+* **`assets/reference/`** — Visual references, working materials, and intermediate images. These are not inputs to the standard build unless explicitly referenced in a configuration.
+* **`config/`** — Main YAML configurations: the cover-build example and a separate configuration for the demonstration enhancement tool.
+* **`docs/`** — Documentation describing the available YAML configuration options and structure.
+* **`examples/configs/`** — Reusable YAML configuration examples. Image paths are placeholders and must be replaced with paths to the user's own files.
+* **`experiments/legacy/`** — Preserved scripts from individual experiments. They are not part of the standard build process.
+* **`output/`** — Destination for generated covers and additional-processing results.
+* **`scripts/`** — Executable entry points for building a cover and running the separate enhancement tool.
+* **`src/hackaday_cover/`** — Python package source code for background preparation, photo layout, image building, and additional processing.
+* **`tests/`** — Automated tests covering layout geometry, cover generation, and additional-processing functions.
 ### Requirements
 
 - Python 3.12
