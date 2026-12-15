@@ -97,12 +97,21 @@ restores the diagonal separators.
 Run the standard-library tests from the repository root:
 
 ```bash
-PYTHONPATH=src python -m unittest discover -s tests
+PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-The current test suite contains an initial check of the panel-boundary
-calculation. It does not yet verify the complete rendered cover or establish
-visual equivalence with the original image.
+The suite now includes:
+
+- panel-boundary endpoint and midpoint calculations;
+- upper and lower background masks, preservation of the central strip, and
+  restoration of the diagonal divider;
+- successful five-panel rendering with a check of the output dimensions and
+  representative pixels from every panel;
+- missing photo and background paths;
+- YAML parsing errors and rejection of non-mapping configuration documents.
+
+The integration tests create temporary synthetic images and do not modify the
+repository's source photographs or generated cover.
 
 ## GitHub Actions
 
