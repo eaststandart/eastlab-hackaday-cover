@@ -10,7 +10,7 @@ The project grew out of a practical need: preparing clear, consistent project co
 
 The generated 1950×700 image was visually compared with the previous finished cover. The five photo panels, crops, central band, background, and diagonal separators show no visible discrepancies. This was a visual review, not a pixel-by-pixel image-diff or SSIM measurement.
 
-An optional vivid color-treatment tool is available separately from the main builder. It creates alternative versions of an existing cover and never overwrites the original image.
+An optional vivid color-treatment tool is available separately from the main builder. It creates alternative versions of an existing cover and never overwrites the original image. Output names include the canvas dimensions, the `enhancement` marker, and the selected preset.
 
 The optional enhancement command is available separately from the main builder. The project is not yet a general-purpose editor; the example configuration documents one established diagonal-panel layout.
 
@@ -94,7 +94,7 @@ Run it from the repository root:
 python scripts/enhance-cover.py
 ```
 
-The default `config/enhancement.yml` reads `output/hackaday-cover-1950x700.png` and writes the two presets plus a comparison sheet to `output/enhancement/`. The source cover is not overwritten. To select a different input cover, change the `source` and `cover_config` paths in the enhancement YAML.
+The default `config/enhancement.yml` reads `output/hackaday-cover-1950x700.png` and writes the two presets plus a comparison sheet to `output/enhancement/`. Example names are `hackaday-cover-1950x700-enhancement-shelf-vivid.png`, `hackaday-cover-1950x700-enhancement-shelf-vivid-plus.png`, and `hackaday-cover-1950x700-enhancement-comparison.jpg`. The source cover is not overwritten. To select a different input cover, change the `source` and `cover_config` paths in the enhancement YAML.
 
 Available presets:
 
@@ -102,6 +102,8 @@ Available presets:
 - `shelf-vivid-plus` — a more pronounced version of the same treatment.
 
 These are deliberately optional treatments, not a new default. Inspect the comparison image before using either result.
+
+The main cover YAML also contains a `modules` section with `satellite` and `enhancement` declarations, both set to `enabled: false`. These are reserved extension points for discussion only: the builder does not execute them. The enhancement command remains separate, and the legacy `satellite.py` script is not changed.
 
 ## Tests
 
@@ -132,7 +134,7 @@ The workflow has `contents: write` permission because it publishes the generated
 
 ## Preserved experiments
 
-The earlier `add-background.py`, `enhancement.py`, and `satellite.py` scripts remain preserved under `experiments/legacy/`. The background-replacement logic is represented in the main package. The optional enhancement module reuses the color-treatment algorithm from the legacy experiment, with paths and geometry taken from YAML rather than fixed constants. It remains separate from the main builder. `satellite.py` is still an archived experiment tied to one particular photograph and its manually drawn mask.
+The earlier `add-background.py`, `enhancement.py`, and `satellite.py` scripts remain preserved under `experiments/legacy/`. The background-replacement logic is represented in the main package. The optional enhancement module reuses the color-treatment algorithm from the legacy experiment, with paths and geometry taken from YAML rather than fixed constants. It remains separate from the main builder. `satellite.py` is still an archived experiment tied to one particular photograph and its manually drawn mask; it has not been modified or integrated.
 
 ## Planned work
 
