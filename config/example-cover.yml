@@ -6,6 +6,9 @@ output:
   format: PNG
   optimize: true
 
+# Apply the built-in photo correction. Set to false to use source colors as-is.
+photo_processing: true
+
 canvas:
   width: 1950
   height: 700
