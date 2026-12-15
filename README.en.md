@@ -141,13 +141,17 @@ The workflow has `contents: write` permission because it publishes the generated
 
 The earlier `add-background.py`, `enhancement.py`, and `satellite.py` scripts remain preserved under `experiments/legacy/`. The background-replacement logic is represented in the main package. The optional enhancement module reuses the color-treatment algorithm from the legacy experiment, with paths and geometry taken from YAML rather than fixed constants. It remains separate from the main builder. `satellite.py` is still an archived experiment tied to one particular photograph and its manually drawn mask; it has not been modified or integrated.
 
-## License and attribution
+## ⚖️ Licensing and rights
 
-The original code, documentation, configuration files, and other original materials in this repository are licensed under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE) license.
+The original source code, documentation, configuration files, and other original materials in this repository are distributed under the [LICENSE](LICENSE) (CC BY 4.0).
 
-You are free to share and adapt these materials for any purpose, provided that appropriate credit is given and a link to the license is included.
+Users are free to use the project tools to create their own Hackaday covers, including covers made from their own photographs. Each user is responsible for ensuring that they have the necessary rights to the images and other source materials they use.
 
-This license applies only to materials for which the project has the necessary rights. Third-party photographs, images, fonts, and other materials remain subject to the rights and license terms of their respective owners and are not relicensed under CC BY 4.0 by this repository.
+The TechLab photographs included in this repository are provided solely as examples to demonstrate how the tools work. They are not provided for use in other users' projects and are not licensed under CC BY 4.0.
+
+Third-party photographs, images, fonts, and other materials remain subject to the rights and license terms of their respective owners and are not relicensed by this repository.
+
+Please read the [LICENSE](LICENSE) before copying or adapting the project's materials.
 
 ## Planned work
 
