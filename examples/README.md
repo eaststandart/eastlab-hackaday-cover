@@ -1,22 +1,24 @@
-# Examples
+# Reusable YAML examples
 
-The current working five-panel example is defined in
-[`config/example-cover.yml`](../config/example-cover.yml). It uses the sample
-photographs in `assets/source/` and the shared background
-`assets/background/bkg.jpg`.
+This directory contains generic configuration examples for a five-photo cover. They use placeholder image paths and do not include photographs or backgrounds from TechLab.
 
-To create another cover, copy the YAML file, change the input paths and
-composition settings, and run the builder with the new configuration:
+## Available configurations
+
+- [Shared image background](configs/five-photo-image-background.yml) — uses one background image for the upper and lower areas.
+- [Blurred photo background](configs/five-photo-blurred-photo-background.yml) — creates the upper and lower background areas from blurred extensions of the corresponding panel photographs.
+
+## How to use
+
+1. Copy the required YAML file and rename it for your project.
+2. Place your own five photographs and, for the shared-image mode, your own background image in the repository.
+3. Replace every placeholder path under `assets/my-cover/` with the actual path to your files.
+4. Adjust the photo centering values if needed.
+5. Run the builder from the repository root. For example:
 
 ```bash
-python scripts/build-cover.py --config config/my-cover.yml
+python scripts/build-cover.py --config examples/configs/five-photo-image-background.yml
 ```
 
-See the [YAML configuration reference](../docs/configuration.md) for the
-meaning of each setting and the supported background modes.
+The example files preserve the established five-panel geometry. They are starting points, not ready-to-run configurations: the placeholder images must be supplied by the user.
 
-The repository currently provides a working project-specific example, not a
-pack of generic stock assets. Check image rights before redistributing the
-photographs or using them in another publication. Additional neutral,
-redistributable example assets can be added separately once their licensing
-is established.
+See the [YAML configuration reference](../docs/configuration.md) for all settings and supported background modes. The project-specific working example remains in [config/example-cover.yml](../config/example-cover.yml). Its photographs and background are included to demonstrate the current TechLab composition; check image rights before redistributing or reusing them.
