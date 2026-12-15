@@ -36,7 +36,8 @@ A separate demonstration tool shows the possibility of applying additional proce
 ├── 📂 <a href="config/">config/</a>               # Main YAML configurations
 ├── 📂 <a href="docs/">docs/</a>                 # Documentation and local setup
 │   ├── 📄 <a href="docs/configuration.md">configuration.md</a>  # YAML configuration reference
-│   ├── 📄 <a href="docs/local-build.md">local-build.md</a>     # Local setup and build guide
+│   ├── 📄 <a href="docs/local-build.md">local-build.md</a>     # Local setup and build guide (RU)
+│   ├── 📄 <a href="docs/local-build.en.md">local-build.en.md</a> # Local setup and build guide (EN)
 │   └── 📄 <a href="docs/requirements.txt">requirements.txt</a>  # Python dependencies
 ├── 📂 <a href="examples/configs/">examples/configs/</a>     # Example YAML configurations
 ├── 📂 <a href="experiments/legacy/">experiments/legacy/</a>   # Archived experimental scripts
@@ -67,7 +68,7 @@ A separate demonstration tool shows the possibility of applying additional proce
 
 The primary workflow is **Hackaday Cover — Build**, launched manually from the GitHub Actions tab. It installs dependencies, runs tests, builds the cover, and publishes the generated PNG to the repository. No local setup is required.
 
-To build covers on your own computer, follow the [local setup and build guide](docs/local-build.md).
+To build covers on your own computer, follow the [local setup and build guide](docs/local-build.en.md).
 ### Main settings
 
 - `output` — output file name, format, and optimization.
