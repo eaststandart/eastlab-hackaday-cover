@@ -69,7 +69,7 @@ A separate demonstration tool shows the possibility of applying additional proce
 The primary workflow is **Hackaday Cover — Build**, launched manually from the GitHub Actions tab. It installs dependencies, runs tests, builds the cover, and publishes the generated PNG to the repository. No local setup is required.
 
 To build covers on your own computer, follow the [local setup and build guide](docs/local-build.en.md).
-### Main settings
+#### Main settings
 
 - `output` — output file name, format, and optimization.
 - `photo_processing` — one simple switch: `true` applies the built-in photo correction; `false` keeps the source photo colors without that correction. The default is `true`, so older configurations continue to work.
