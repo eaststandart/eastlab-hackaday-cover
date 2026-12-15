@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local inputs and generated images
+_actions/hackaday-cover/assets/source/*
+_actions/hackaday-cover/assets/background/*
+_actions/hackaday-cover/assets/reference/*
+_actions/hackaday-cover/output/*
+!_actions/hackaday-cover/assets/source/.gitkeep
+!_actions/hackaday-cover/assets/background/.gitkeep
+!_actions/hackaday-cover/assets/reference/.gitkeep
+!_actions/hackaday-cover/output/.gitkeep
+
+# Local editor files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
