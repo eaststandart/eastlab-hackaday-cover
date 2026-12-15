@@ -33,6 +33,7 @@ documents one established diagonal-panel layout.
   workflow; not part of the supported build command.
 - `tests/` — automated checks.
 - `docs/` — architecture notes.
+- `.github/workflows/` — manually triggered GitHub Actions.
 
 ## Requirements
 
@@ -103,6 +104,16 @@ The current test suite contains an initial check of the panel-boundary
 calculation. It does not yet verify the complete rendered cover or establish
 visual equivalence with the original image.
 
+## GitHub Actions
+
+`hackaday-cover.yml` runs manually from the Actions tab. It installs the
+project dependencies, runs the tests, builds the example cover, checks that
+the output is 1950×700, and uploads the source images and generated cover as
+artifacts.
+
+The workflow has read-only repository permissions. It does not commit generated
+files or replace source images. It has been added but has not yet been run.
+
 ## Preserved experiments
 
 The earlier `add-background.py`, `enhancement.py`, and `satellite.py`
@@ -116,9 +127,8 @@ rather than presented as general-purpose commands.
 - Fix only discrepancies confirmed by that comparison and expand automated
   tests.
 - Document custom YAML configurations and prepare redistributable examples.
-- Refactor the enhancement and satellite experiments into configurable tools.
-- Add manually triggered GitHub Actions that produce downloadable artifacts
-  without overwriting source images.
+- Refactor the enhancement and satellite experiments into configurable tools
+  before adding their dedicated workflows.
 - Decide on a license and complete publication documentation.
 
 Contributions and ideas are welcome as the project develops.
