@@ -52,16 +52,87 @@ def boundary_at(top_x, bottom_x, y, height):
     return top_x + (bottom_x - top_x) * y / height
 
 
+def apply_image_background(
+    canvas, background_config, root, size, photo_top, photo_bottom, top, bottom
+):
+    """Заменяет фоновые зоны общим изображением, не затрагивая фотополосу."""
+    image_path = root / background_config["path"]
+    if not image_path.is_file():
+        raise FileNotFoundError(f"Не найден файл фонового изображения: {image_path}")
+
+    with Image.open(image_path) as opened:
+        background = ImageOps.exif_transpose(opened).convert("RGB")
+
+    background = ImageOps.fit(
+        background,
+        size,
+        method=Image.Resampling.LANCZOS,
+        centering=tuple(background_config.get("centering", [0.5, 0.5])),
+    )
+    blur_radius = background_config.get("blur_radius", 3)
+    if blur_radius:
+        background = background.filter(ImageFilter.GaussianBlur(blur_radius))
+    background = ImageEnhance.Brightness(background).enhance(
+        background_config.get("brightness", 0.72)
+    )
+    background = ImageEnhance.Color(background).enhance(
+        background_config.get("color", 0.82)
+    )
+
+    width, height = size
+    top_mask = Image.new("L", size, 0)
+    bottom_mask = Image.new("L", size, 0)
+    top_draw = ImageDraw.Draw(top_mask)
+    bottom_draw = ImageDraw.Draw(bottom_mask)
+
+    for index in range(len(top) - 1):
+        lt, rt = top[index], top[index + 1]
+        lb, rb = bottom[index], bottom[index + 1]
+
+        top_left = boundary_at(lt, lb, photo_top, height)
+        top_right = boundary_at(rt, rb, photo_top, height)
+        top_draw.polygon(
+            [(lt, 0), (rt, 0), (top_right, photo_top), (top_left, photo_top)],
+            fill=255,
+        )
+
+        bottom_left = boundary_at(lt, lb, photo_bottom, height)
+        bottom_right = boundary_at(rt, rb, photo_bottom, height)
+        bottom_draw.polygon(
+            [
+                (bottom_left, photo_bottom),
+                (bottom_right, photo_bottom),
+                (rb, height - 1),
+                (lb, height - 1),
+            ],
+            fill=255,
+        )
+
+    canvas.paste(background, (0, 0), top_mask)
+    canvas.paste(background, (0, 0), bottom_mask)
+
+    divider = background_config.get("divider", {})
+    divider_color = tuple(divider.get("color", [247, 247, 244]))
+    divider_width = int(divider.get("width", 8))
+    draw = ImageDraw.Draw(canvas)
+    for index in range(1, len(top) - 1):
+        draw.line(
+            (top[index], 0, bottom[index], height - 1),
+            fill=divider_color,
+            width=divider_width,
+        )
+
+
 def build_cover(config, root):
     output_config = config["output"]
     canvas_config = config["canvas"]
     background_config = config["background"]
     photos = config["photos"]
 
-    if background_config.get("mode") != "blurred_photo":
+    background_mode = background_config.get("mode", "blurred_photo")
+    if background_mode not in ("blurred_photo", "image"):
         raise ValueError(
-            "Поддерживается только background.mode: blurred_photo. "
-            "Этот режим продолжает каждую фотографию размытым фоном."
+            "background.mode должен быть blurred_photo или image."
         )
 
     size = (int(canvas_config["width"]), int(canvas_config["height"]))
@@ -74,8 +145,8 @@ def build_cover(config, root):
     divider = canvas_config["divider"]
     divider_color = tuple(divider["color"])
     divider_width = round(divider["width"] * scale_x)
-    background_blur = round(background_config["blur_radius"] * scale_y)
-    background_brightness = background_config["brightness"]
+    background_blur = round(background_config.get("blur_radius", 26) * scale_y)
+    background_brightness = background_config.get("brightness", 0.72)
 
     top = [round(x * scale_x) for x in config["layout"]["top"]]
     bottom = [round(x * scale_x) for x in config["layout"]["bottom"]]
@@ -115,16 +186,16 @@ def build_cover(config, root):
         x1 = max(right_top, right_bottom)
         panel_width = x1 - x0
 
-        if background_config["mode"] == "blurred_photo":
-            background = ImageOps.fit(
+        if background_mode == "blurred_photo":
+            photo_background = ImageOps.fit(
                 source,
                 (panel_width, size[1]),
                 method=Image.Resampling.LANCZOS,
                 centering=centering,
             ).filter(ImageFilter.GaussianBlur(background_blur))
-            background = ImageEnhance.Brightness(background).enhance(
-                background_brightness
-            )
+            photo_background = ImageEnhance.Brightness(
+                photo_background
+            ).enhance(background_brightness)
 
             full_mask = Image.new("L", (panel_width, size[1]), 0)
             full_draw = ImageDraw.Draw(full_mask)
@@ -137,7 +208,7 @@ def build_cover(config, root):
                 ],
                 fill=255,
             )
-            canvas.paste(background, (x0, 0), full_mask)
+            canvas.paste(photo_background, (x0, 0), full_mask)
 
         photo = ImageOps.fit(
             source,
@@ -171,6 +242,18 @@ def build_cover(config, root):
     for start, finish in separators:
         draw.line((start, finish), fill=divider_color, width=divider_width)
 
+    if background_mode == "image":
+        apply_image_background(
+            canvas,
+            background_config,
+            root,
+            size,
+            photo_top,
+            photo_bottom,
+            top,
+            bottom,
+        )
+
     output_path = root / output_config["path"]
     output_path.parent.mkdir(parents=True, exist_ok=True)
     image_format = output_config.get("format", "PNG")
@@ -186,7 +269,7 @@ def build_cover(config, root):
 
     print(
         f"[hackaday-cover] Готово: {output_path} ({size[0]}x{size[1]}), "
-        f"полоса фото {photo_height}px, фон: {background_config['mode']}"
+        f"полоса фото {photo_height}px, фон: {background_mode}"
     )
 
 
