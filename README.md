@@ -34,7 +34,8 @@
 ├── 📂 <a href="config/">config/</a>               # Основные YAML-конфигурации
 ├── 📂 <a href="docs/">docs/</a>                 # Документация и локальная установка
 │   ├── 📄 <a href="docs/configuration.md">configuration.md</a>  # Справочник YAML-конфигурации
-│   ├── 📄 <a href="docs/local-build.md">local-build.md</a>     # Локальная установка и сборка
+│   ├── 📄 <a href="docs/local-build.md">local-build.md</a>     # Локальная установка и сборка (RU)
+│   ├── 📄 <a href="docs/local-build.en.md">local-build.en.md</a> # Локальная установка и сборка (EN)
 │   └── 📄 <a href="docs/requirements.txt">requirements.txt</a>  # Зависимости Python
 ├── 📂 <a href="examples/configs/">examples/configs/</a>     # Примеры YAML-конфигураций
 ├── 📂 <a href="experiments/legacy/">experiments/legacy/</a>   # Архивные экспериментальные скрипты
