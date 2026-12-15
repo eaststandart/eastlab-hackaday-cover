@@ -4,9 +4,7 @@
 
 ---
 
-<h1 align="center">
-    TechLab Hackaday Cover
-</h1>
+# TechLab Hackaday Cover
 
 <p align="center">
     <i>Open-source tools for preparing cover images for Hackaday projects.</i>
@@ -28,7 +26,7 @@ The optional enhancement command is available separately from the main builder. 
 
 ### Repository structure
 
-- `src/hackaday_cover/` — reusable image-processing package, including the optional enhancement module.
+- `src/hackaday_cover/` — reusable image-processing package and a demonstration tool for optional additional color treatment.
 - `scripts/` — command-line entry points for building and optionally enhancing a cover.
 - `config/` — YAML configurations for individual covers and optional processing.
 - `assets/source/` — the five source photographs used by the current example.
@@ -96,26 +94,19 @@ The `background.mode` setting supports two modes:
 
 The central photo band is assembled independently of the shared background. The shared-image mode then fills only the upper and lower masked areas and restores the diagonal separators.
 
-### Optional color treatment
+### Demonstration of additional color treatment
 
-The enhancement tool is independent of the main cover builder. It takes an already generated cover and the shared background specified by the cover YAML, then creates one or more vivid alternatives.
+The repository also demonstrates the possibility of applying additional processing to an already generated cover. The separate experimental `enhancement` tool takes a finished image and creates alternative color-treatment versions. It is not part of the standard build process and is not required to prepare a cover.
 
-Run it from the repository root:
+The tool can be run separately from the repository root:
 
 ```bash
 python scripts/enhance-cover.py
 ```
 
-The default `config/enhancement.yml` reads `output/hackaday-cover-1950x700.png` and writes the two presets plus a comparison sheet to `output/enhancement/`. Example names are `hackaday-cover-1950x700-enhancement-shelf-vivid.png`, `hackaday-cover-1950x700-enhancement-shelf-vivid-plus.png`, and `hackaday-cover-1950x700-enhancement-comparison.jpg`. The source cover is not overwritten. To select a different input cover, change the `source` and `cover_config` paths in the enhancement YAML.
+By default, `config/enhancement.yml` reads `output/hackaday-cover-1950x700.png` and writes two processed versions and a comparison image to `output/enhancement/`. The source cover is not overwritten. The `shelf-vivid` and `shelf-vivid-plus` presets demonstrate possible treatments; they are not recommended defaults or approved production settings.
 
-Available presets:
-
-- `shelf-vivid` — stronger color and brightness adjustment.
-- `shelf-vivid-plus` — a more pronounced version of the same treatment.
-
-These are deliberately optional treatments, not a new default. Inspect the comparison image before using either result.
-
-The main cover YAML also contains a `modules` section with `satellite` and `enhancement` declarations, both set to `enabled: false`. These are reserved extension points for discussion only: the builder does not execute them. The enhancement command remains separate, and the legacy `satellite.py` script is not changed.
+The main cover YAML configuration also contains the declarations `modules.satellite.enabled: false` and `modules.enhancement.enabled: false`. They illustrate how additional modules could be represented in the configuration, but the builder does not execute these settings. The `enhancement` tool remains a separate demonstration of optional additional processing; `satellite.py` remains an untouched archived experiment.
 
 ### Tests
 
