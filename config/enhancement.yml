@@ -1,0 +1,12 @@
+# Optional post-processing for an already-built cover.
+# All paths are relative to the repository root.
+
+cover_config: config/example-cover.yml
+source: output/hackaday-cover-1950x700.png
+output_dir: output/enhancement
+
+# Available presets: shelf-vivid, shelf-vivid-plus.
+# The original cover is never overwritten.
+variants:
+  - shelf-vivid
+  - shelf-vivid-plus

@@ -10,17 +10,19 @@ The project grew out of a practical need: preparing clear, consistent project co
 
 The generated 1950×700 image was visually compared with the previous finished cover. The five photo panels, crops, central band, background, and diagonal separators show no visible discrepancies. This was a visual review, not a pixel-by-pixel image-diff or SSIM measurement.
 
+An optional vivid color-treatment tool is being added separately from the main builder. It creates alternative versions of an existing cover and never overwrites the original image.
+
 The project is not yet a general-purpose editor. The example configuration documents one established diagonal-panel layout.
 
 ## Repository structure
 
-- `src/hackaday_cover/` — reusable image-processing package.
-- `scripts/` — command-line entry points.
-- `config/` — YAML configurations for individual covers.
+- `src/hackaday_cover/` — reusable image-processing package, including the optional enhancement module.
+- `scripts/` — command-line entry points for building and optionally enhancing a cover.
+- `config/` — YAML configurations for individual covers and optional processing.
 - `assets/source/` — the five source photographs used by the current example.
 - `assets/background/` — background images used by the example and retained source variants.
 - `output/` — generated images.
-- `experiments/legacy/` — preserved standalone experiments from the original workflow; not part of the supported build command.
+- `experiments/legacy/` — preserved standalone experiments from the original workflow; not part of the main build command.
 - `tests/` — automated checks.
 - `docs/` — architecture and YAML configuration notes.
 - `.github/workflows/` — manually triggered GitHub Actions.
@@ -82,6 +84,25 @@ The `background.mode` setting supports two modes:
 
 The central photo band is assembled independently of the shared background. The shared-image mode then fills only the upper and lower masked areas and restores the diagonal separators.
 
+## Optional color treatment
+
+The enhancement tool is independent of the main cover builder. It takes an already generated cover and the shared background specified by the cover YAML, then creates one or more vivid alternatives.
+
+Run it from the repository root:
+
+```bash
+python scripts/enhance-cover.py
+```
+
+The default `config/enhancement.yml` reads `output/hackaday-cover-1950x700.png` and writes the two presets plus a comparison sheet to `output/enhancement/`. The source cover is not overwritten. To select a different input cover, change the `source` and `cover_config` paths in the enhancement YAML.
+
+Available presets:
+
+- `shelf-vivid` — stronger color and brightness adjustment.
+- `shelf-vivid-plus` — a more pronounced version of the same treatment.
+
+These are deliberately optional treatments, not a new default. Inspect the comparison image before using either result.
+
 ## Tests
 
 Run the standard-library tests from the repository root:
@@ -90,7 +111,7 @@ Run the standard-library tests from the repository root:
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-The suite now includes:
+The suite includes:
 
 - panel-boundary endpoint and midpoint calculations;
 - upper and lower background masks, preservation of the central strip, and restoration of the diagonal divider;
@@ -98,7 +119,8 @@ The suite now includes:
 - enabling and disabling photo correction;
 - rejection of invalid `photo_processing` values;
 - missing photo and background paths;
-- YAML parsing errors and rejection of non-mapping configuration documents.
+- YAML parsing errors and rejection of non-mapping configuration documents;
+- enhancement masks, layout validation, output dimensions, missing inputs, and protection of the original cover from modification.
 
 The integration tests create temporary synthetic images and do not modify the repository's source photographs or generated cover.
 
@@ -110,14 +132,15 @@ The workflow has `contents: write` permission because it publishes the generated
 
 ## Preserved experiments
 
-The earlier `add-background.py`, `enhancement.py`, and `satellite.py` scripts are preserved under `experiments/legacy/`. The background-replacement logic is represented in the main package. The enhancement and satellite algorithms remain separate experiments and have not been folded into the builder. Their path constants refer to the former `_actions/hackaday-cover/` layout, so the archived scripts are references, not directly runnable commands.
+The earlier `add-background.py`, `enhancement.py`, and `satellite.py` scripts remain preserved under `experiments/legacy/`. The background-replacement logic is represented in the main package. The optional enhancement module reuses the color-treatment algorithm from the legacy experiment, with paths and geometry taken from YAML rather than fixed constants. It remains separate from the main builder. `satellite.py` is still an archived experiment tied to one particular photograph and its manually drawn mask.
 
 ## Planned work
 
 - Visual comparison with the original 1950×700 cover is complete; no visible discrepancies were found.
 - The expanded automated test suite passed in the manually triggered GitHub Actions workflow on 15 December 2026. The build, output verification, Git publication, and both artifact uploads also completed successfully.
 - The YAML configuration reference has been added. Prepare a small set of clearly documented, reusable example configurations without assuming that project-specific photographs are freely redistributable.
-- Refactor the enhancement and satellite experiments into configurable tools before adding their dedicated workflows.
+- Review the optional enhancement presets on additional cover images before treating them as general-purpose defaults.
+- Keep `satellite.py` archived unless a separate reusable use case is identified.
 - Decide on a license and complete publication documentation.
 
 Contributions and ideas are welcome as the project develops.

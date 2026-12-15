@@ -110,6 +110,25 @@ In this mode, the separators are drawn using `canvas.divider`. The `background.p
 
 If `background.mode` is omitted, the builder defaults to `blurred_photo`.
 
+## Optional enhancement configuration
+
+The separate enhancement command uses `config/enhancement.yml`:
+
+```bash
+python scripts/enhance-cover.py
+```
+
+| Key | Meaning |
+| --- | --- |
+| `cover_config` | Path to the cover YAML whose canvas, layout, and shared background are reused. |
+| `source` | Existing generated cover to process. |
+| `output_dir` | Directory for generated variants and the comparison sheet. |
+| `variants` | Non-empty list containing `shelf-vivid`, `shelf-vivid-plus`, or both. |
+
+All paths in this file are relative to the repository root. The source cover must match the dimensions in the selected cover configuration, and that cover configuration must use `background.mode: image`. The enhancement command never writes over the source cover. It creates a PNG for each selected preset and a JPEG comparison sheet.
+
+The presets are fixed treatments, not a general-purpose color editor. Review their results before publication.
+
 ## Practical editing sequence
 
 1. Copy `config/example-cover.yml` to a new YAML file.
@@ -119,5 +138,6 @@ If `background.mode` is omitted, the builder defaults to `blurred_photo`.
 5. Keep `layout` unchanged for the established five-panel composition, or change both boundary arrays together when a different panel geometry is intended.
 6. Set the output path and run the builder with `--config`.
 7. Inspect the resulting image before replacing any published cover.
+8. If an additional color treatment is useful, update `config/enhancement.yml` and run the separate enhancement command.
 
 The repository's example configuration and its source images are intended as a working reference for the current five-panel composition. Check the rights to any photographs and background image before redistributing them or using them in another publication.
