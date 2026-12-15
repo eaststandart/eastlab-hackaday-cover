@@ -1,5 +1,7 @@
 # YAML configuration
 
+For dependency installation, local execution, and test commands, see the [local build guide](local-build.md).
+
 The cover builder reads one YAML mapping. The current reference configuration is [`config/example-cover.yml`](../config/example-cover.yml).
 
 Copy that file when creating another cover. Keep the top-level sections and replace the image paths, output path, and composition values as needed. All image and output paths inside the YAML file are resolved relative to the repository root, not relative to the YAML file.
