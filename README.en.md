@@ -26,17 +26,25 @@ A separate demonstration tool shows the possibility of applying additional proce
 
 ### 📂 Main repository structure
 
-- `src/hackaday_cover/` — reusable image-processing package and a demonstration tool for optional additional color treatment.
-- `scripts/` — command-line entry points for building and optionally enhancing a cover.
-- `config/` — YAML configurations for individual covers and optional processing.
-- `examples/` — reusable YAML examples with placeholder paths for user-supplied images.
-- `assets/source/` — the five source photographs used by the current example.
-- `assets/background/` — background images used by the example and retained source variants.
-- `output/` — generated images.
-- `experiments/legacy/` — preserved standalone experiments from the original workflow; not part of the main build command.
-- `tests/` — automated checks.
-- `docs/` — YAML configuration reference.
-- `.github/workflows/` — manually triggered GitHub Actions.
+```text
+[techlab-hackaday-cover]
+├── .github/                 # GitHub Actions settings and workflows
+├── assets/                  # Source photographs and background images
+├── config/                  # YAML configurations for covers and optional processing
+├── docs/                    # YAML configuration reference
+├── examples/                # Reusable YAML examples with placeholder paths
+├── experiments/             # Preserved standalone experiments
+├── output/                  # Generated images
+├── scripts/                 # Commands for building and optionally enhancing covers
+├── src/                     # Image-processing package source code
+├── tests/                   # Automated checks
+│
+├── .gitignore               # Git ignore rules
+├── LICENSE                  # Project license (CC BY 4.0)
+├── README.md                # Main project and repository documentation
+├── README.en.md             # English README
+└── requirements.txt         # Python dependencies
+```
 
 ### Requirements
 
