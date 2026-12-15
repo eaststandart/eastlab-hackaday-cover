@@ -41,6 +41,20 @@ A single switch for the built-in photo correction:
 
 If omitted, the value defaults to `true`. The individual correction filters are deliberately not exposed as YAML options.
 
+### `modules`
+
+The example YAML contains reserved declarations for optional modules:
+
+```yaml
+modules:
+  satellite:
+    enabled: false
+  enhancement:
+    enabled: false
+```
+
+These entries document possible extension points only. The current builder does not load or execute them, even if a value is changed to `true`. `satellite` remains an untouched photograph-specific legacy experiment. `enhancement` remains a separate post-processing command with its own `config/enhancement.yml`; it is not part of the main build pipeline. A module execution interface will be considered separately, after the behavior and order of processing stages are explicitly defined.
+
 ### `canvas`
 
 Defines output dimensions and the central photo band.
@@ -125,7 +139,7 @@ python scripts/enhance-cover.py
 | `output_dir` | Directory for generated variants and the comparison sheet. |
 | `variants` | Non-empty list containing `shelf-vivid`, `shelf-vivid-plus`, or both. |
 
-All paths in this file are relative to the repository root. The source cover must match the dimensions in the selected cover configuration, and that cover configuration must use `background.mode: image`. The enhancement command never writes over the source cover. It creates a PNG for each selected preset and a JPEG comparison sheet.
+All paths in this file are relative to the repository root. The source cover must match the dimensions in the selected cover configuration, and that cover configuration must use `background.mode: image`. The enhancement command never writes over the source cover. It creates a PNG for each selected preset using the pattern `hackaday-cover-WIDTHxHEIGHT-enhancement-PRESET.png`, plus a JPEG comparison sheet named `hackaday-cover-WIDTHxHEIGHT-enhancement-comparison.jpg`.
 
 The presets are fixed treatments, not a general-purpose color editor. Review their results before publication.
 
