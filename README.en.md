@@ -27,6 +27,7 @@ A separate demonstration tool shows the possibility of applying additional proce
 - `src/hackaday_cover/` — reusable image-processing package and a demonstration tool for optional additional color treatment.
 - `scripts/` — command-line entry points for building and optionally enhancing a cover.
 - `config/` — YAML configurations for individual covers and optional processing.
+- `examples/` — reusable YAML examples with placeholder paths for user-supplied images.
 - `assets/source/` — the five source photographs used by the current example.
 - `assets/background/` — background images used by the example and retained source variants.
 - `output/` — generated images.
