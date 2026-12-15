@@ -24,7 +24,7 @@ The generated 1950×700 image was visually compared with the previous finished c
 
 A separate demonstration tool shows the possibility of applying additional processing to an already generated cover. It is not part of the standard build process and never overwrites the source image. The project is not yet a general-purpose editor; the example configuration documents one established diagonal-panel layout.
 
-### Repository structure
+### 📂 Main repository structure
 
 - `src/hackaday_cover/` — reusable image-processing package and a demonstration tool for optional additional color treatment.
 - `scripts/` — command-line entry points for building and optionally enhancing a cover.
@@ -35,7 +35,7 @@ A separate demonstration tool shows the possibility of applying additional proce
 - `output/` — generated images.
 - `experiments/legacy/` — preserved standalone experiments from the original workflow; not part of the main build command.
 - `tests/` — automated checks.
-- `docs/` — architecture and YAML configuration notes.
+- `docs/` — YAML configuration reference.
 - `.github/workflows/` — manually triggered GitHub Actions.
 
 ### Requirements
