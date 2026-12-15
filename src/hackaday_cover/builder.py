@@ -58,6 +58,9 @@ def build_cover(config, root=PROJECT_ROOT):
     canvas_config = config["canvas"]
     background_config = config["background"]
     photos = config["photos"]
+    photo_processing = config.get("photo_processing", True)
+    if not isinstance(photo_processing, bool):
+        raise ValueError("photo_processing должен быть true или false.")
 
     background_mode = background_config.get("mode", "blurred_photo")
     if background_mode not in ("blurred_photo", "image"):
@@ -106,7 +109,8 @@ def build_cover(config, root=PROJECT_ROOT):
                 centering=centering,
             )
 
-        source = enhance_photo(source)
+        if photo_processing:
+            source = enhance_photo(source)
 
         left_top, right_top = top[index], top[index + 1]
         left_bottom, right_bottom = bottom[index], bottom[index + 1]
