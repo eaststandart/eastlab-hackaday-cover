@@ -73,7 +73,7 @@
 ## Текущая структура
 
 ```text
-techlab-hackaday/
+techlab-hackaday-cover/
 ├── README.md
 ├── dialog.md
 ├── requirements.txt
