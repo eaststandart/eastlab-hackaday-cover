@@ -1,11 +1,16 @@
+"""YAML-driven Hackaday cover builder."""
+
 import argparse
 from pathlib import Path
 
 import yaml
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps, ImageStat
 
+from .background import apply_image_background
+from .layout import boundary_at
 
-SCRIPT_ROOT = Path(__file__).resolve().parents[3]
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_config(config_path):
@@ -48,82 +53,7 @@ def enhance_photo(image):
     return image
 
 
-def boundary_at(top_x, bottom_x, y, height):
-    return top_x + (bottom_x - top_x) * y / height
-
-
-def apply_image_background(
-    canvas, background_config, root, size, photo_top, photo_bottom, top, bottom
-):
-    """Заменяет фоновые зоны общим изображением, не затрагивая фотополосу."""
-    image_path = root / background_config["path"]
-    if not image_path.is_file():
-        raise FileNotFoundError(f"Не найден файл фонового изображения: {image_path}")
-
-    with Image.open(image_path) as opened:
-        background = ImageOps.exif_transpose(opened).convert("RGB")
-
-    background = ImageOps.fit(
-        background,
-        size,
-        method=Image.Resampling.LANCZOS,
-        centering=tuple(background_config.get("centering", [0.5, 0.5])),
-    )
-    blur_radius = background_config.get("blur_radius", 3)
-    if blur_radius:
-        background = background.filter(ImageFilter.GaussianBlur(blur_radius))
-    background = ImageEnhance.Brightness(background).enhance(
-        background_config.get("brightness", 0.72)
-    )
-    background = ImageEnhance.Color(background).enhance(
-        background_config.get("color", 0.82)
-    )
-
-    width, height = size
-    top_mask = Image.new("L", size, 0)
-    bottom_mask = Image.new("L", size, 0)
-    top_draw = ImageDraw.Draw(top_mask)
-    bottom_draw = ImageDraw.Draw(bottom_mask)
-
-    for index in range(len(top) - 1):
-        lt, rt = top[index], top[index + 1]
-        lb, rb = bottom[index], bottom[index + 1]
-
-        top_left = boundary_at(lt, lb, photo_top, height)
-        top_right = boundary_at(rt, rb, photo_top, height)
-        top_draw.polygon(
-            [(lt, 0), (rt, 0), (top_right, photo_top), (top_left, photo_top)],
-            fill=255,
-        )
-
-        bottom_left = boundary_at(lt, lb, photo_bottom, height)
-        bottom_right = boundary_at(rt, rb, photo_bottom, height)
-        bottom_draw.polygon(
-            [
-                (bottom_left, photo_bottom),
-                (bottom_right, photo_bottom),
-                (rb, height - 1),
-                (lb, height - 1),
-            ],
-            fill=255,
-        )
-
-    canvas.paste(background, (0, 0), top_mask)
-    canvas.paste(background, (0, 0), bottom_mask)
-
-    divider = background_config.get("divider", {})
-    divider_color = tuple(divider.get("color", [247, 247, 244]))
-    divider_width = int(divider.get("width", 8))
-    draw = ImageDraw.Draw(canvas)
-    for index in range(1, len(top) - 1):
-        draw.line(
-            (top[index], 0, bottom[index], height - 1),
-            fill=divider_color,
-            width=divider_width,
-        )
-
-
-def build_cover(config, root):
+def build_cover(config, root=PROJECT_ROOT):
     output_config = config["output"]
     canvas_config = config["canvas"]
     background_config = config["background"]
@@ -131,9 +61,7 @@ def build_cover(config, root):
 
     background_mode = background_config.get("mode", "blurred_photo")
     if background_mode not in ("blurred_photo", "image"):
-        raise ValueError(
-            "background.mode должен быть blurred_photo или image."
-        )
+        raise ValueError("background.mode должен быть blurred_photo или image.")
 
     size = (int(canvas_config["width"]), int(canvas_config["height"]))
     scale_x = size[0] / canvas_config["reference_width"]
@@ -271,6 +199,7 @@ def build_cover(config, root):
         f"[hackaday-cover] Готово: {output_path} ({size[0]}x{size[1]}), "
         f"полоса фото {photo_height}px, фон: {background_mode}"
     )
+    return output_path
 
 
 def main():
@@ -280,7 +209,7 @@ def main():
     parser.add_argument(
         "--config",
         type=Path,
-        default=SCRIPT_ROOT / "config/example-cover.yml",
+        default=PROJECT_ROOT / "config" / "example-cover.yml",
         help="Путь к YAML-конфигурации.",
     )
     args = parser.parse_args()
@@ -290,7 +219,7 @@ def main():
         config_path = Path.cwd() / config_path
 
     config = load_config(config_path)
-    build_cover(config, SCRIPT_ROOT)
+    build_cover(config, PROJECT_ROOT)
 
 
 if __name__ == "__main__":

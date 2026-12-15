@@ -5,15 +5,15 @@ __pycache__/
 venv/
 .pytest_cache/
 
-# Local inputs and generated images
-_actions/hackaday-cover/assets/source/*
-_actions/hackaday-cover/assets/background/*
-_actions/hackaday-cover/assets/reference/*
-_actions/hackaday-cover/output/*
-!_actions/hackaday-cover/assets/source/.gitkeep
-!_actions/hackaday-cover/assets/background/.gitkeep
-!_actions/hackaday-cover/assets/reference/.gitkeep
-!_actions/hackaday-cover/output/.gitkeep
+# Local input assets and generated output
+assets/source/*
+assets/background/*
+assets/reference/*
+output/*
+!assets/source/.gitkeep
+!assets/background/.gitkeep
+!assets/reference/.gitkeep
+!output/.gitkeep
 
 # Local editor files
 .vscode/

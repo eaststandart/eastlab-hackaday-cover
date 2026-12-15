@@ -2,7 +2,7 @@
 # All paths are relative to the repository root.
 
 output:
-  path: _actions/hackaday-cover/output/hackaday-cover-1950x700.png
+  path: output/hackaday-cover-1950x700.png
   format: PNG
   optimize: true
 
@@ -26,7 +26,7 @@ background:
   # "image" uses one shared image in the upper and lower areas.
   # "blurred_photo" uses a blurred extension of each panel photo.
   mode: image
-  path: _actions/hackaday-cover/assets/background/bkg.jpg
+  path: assets/background/bkg.jpg
   centering: [0.50, 0.50]
   blur_radius: 3
   brightness: 0.72
@@ -36,13 +36,13 @@ background:
     width: 8
 
 photos:
-  - path: _actions/hackaday-cover/assets/source/01.jpg
+  - path: assets/source/01.jpg
     centering: [0.60, 0.52]
-  - path: _actions/hackaday-cover/assets/source/02.webp
+  - path: assets/source/02.webp
     centering: [0.53, 0.52]
-  - path: _actions/hackaday-cover/assets/source/03.webp
+  - path: assets/source/03.webp
     centering: [0.50, 0.50]
-  - path: _actions/hackaday-cover/assets/source/04.webp
+  - path: assets/source/04.webp
     centering: [0.50, 0.50]
-  - path: _actions/hackaday-cover/assets/source/05.webp
+  - path: assets/source/05.webp
     centering: [0.50, 0.50]
