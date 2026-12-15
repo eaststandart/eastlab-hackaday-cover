@@ -53,7 +53,7 @@ modules:
     enabled: false
 ```
 
-These entries document possible extension points only. The current builder does not load or execute them, even if a value is changed to `true`. `satellite` remains an untouched photograph-specific legacy experiment. `enhancement` remains a separate post-processing command with its own `config/enhancement.yml`; it is not part of the main build pipeline. A module execution interface will be considered separately, after the behavior and order of processing stages are explicitly defined.
+These entries are declarative examples only. The current builder does not load or execute them, even if a value is changed to `true`. `satellite` remains an untouched photograph-specific legacy experiment. `enhancement` is a separate demonstration tool for post-processing an already generated cover, with its own `config/enhancement.yml`; it is not part of the main build pipeline. No module execution interface is currently planned.
 
 ### `canvas`
 
@@ -124,7 +124,7 @@ In this mode, the separators are drawn using `canvas.divider`. The `background.p
 
 If `background.mode` is omitted, the builder defaults to `blurred_photo`.
 
-## Optional enhancement configuration
+## Demonstration of additional color treatment
 
 The separate enhancement command uses `config/enhancement.yml`:
 
@@ -141,7 +141,7 @@ python scripts/enhance-cover.py
 
 All paths in this file are relative to the repository root. The source cover must match the dimensions in the selected cover configuration, and that cover configuration must use `background.mode: image`. The enhancement command never writes over the source cover. It creates a PNG for each selected preset using the pattern `hackaday-cover-WIDTHxHEIGHT-enhancement-PRESET.png`, plus a JPEG comparison sheet named `hackaday-cover-WIDTHxHEIGHT-enhancement-comparison.jpg`.
 
-The presets are fixed treatments, not a general-purpose color editor. Review their results before publication.
+The presets are fixed demonstrations of possible color treatments, not recommended defaults or a general-purpose color editor. The enhancement command is separate from the standard cover-building workflow and is not required for publication.
 
 ## Practical editing sequence
 
