@@ -1,16 +1,20 @@
-# TechLab Hackaday Cover
-
-[Русский](README.md) | [English](README.en.md)
-
 [![GitHub Pages Status](https://img.shields.io/badge/Сайт-работает-success.svg?style=flat-square)](https://eaststandart.github.io/)
 [![Hackaday](https://img.shields.io/badge/Hackaday-профиль-orange?style=flat-square)](https://hackaday.io/eaststandart)
 [![Лицензия проекта](https://img.shields.io/github/license/eaststandart/techlab-hackaday-cover?label=Лицензия&style=flat-square&color=teal)](LICENSE)
 
-Open-source tools for preparing cover images for Hackaday projects.
+---
+
+# TechLab Hackaday Cover
+
+<p align="center">
+    <i>Open-source tools for preparing cover images for Hackaday projects.</i>
+</p>
+
+[Русский](README.md) | [English](README.en.md)
 
 The project grew out of a practical need: preparing clear, consistent project covers from photographs of real hardware. The goal is to make the workflow repeatable and accessible to other Hackaday authors.
 
-## Project status
+### Project status
 
 **Early development.** The five-photo cover builder has been separated into a reusable Python package and uses a YAML configuration. The repository currently contains the five source photographs used by the example configuration and the shared background image `assets/background/bkg.jpg`.
 
@@ -20,7 +24,7 @@ An optional vivid color-treatment tool is available separately from the main bui
 
 The optional enhancement command is available separately from the main builder. The project is not yet a general-purpose editor; the example configuration documents one established diagonal-panel layout.
 
-## Repository structure
+### Repository structure
 
 - `src/hackaday_cover/` — reusable image-processing package, including the optional enhancement module.
 - `scripts/` — command-line entry points for building and optionally enhancing a cover.
@@ -33,7 +37,7 @@ The optional enhancement command is available separately from the main builder. 
 - `docs/` — architecture and YAML configuration notes.
 - `.github/workflows/` — manually triggered GitHub Actions.
 
-## Requirements
+### Requirements
 
 - Python 3.12
 - Pillow
@@ -45,7 +49,7 @@ Install dependencies:
 python -m pip install -r requirements.txt
 ```
 
-## Building a cover
+### Building a cover
 
 The repository includes the five photographs and background referenced by `config/example-cover.yml`.
 
@@ -69,7 +73,7 @@ output/hackaday-cover-1950x700.png
 
 To create another cover, copy `config/example-cover.yml`, change the image paths and any composition settings you need, then pass the new file with `--config`. Paths in the YAML configuration are relative to the repository root.
 
-### Main settings
+#### Main settings
 
 - `output` — output file name, format, and optimization.
 - `photo_processing` — one simple switch: `true` applies the built-in photo correction; `false` keeps the source photo colors without that correction. The default is `true`, so older configurations continue to work.
@@ -81,7 +85,7 @@ See the [YAML configuration reference](docs/configuration.md) for the available 
 
 The photo correction is intentionally kept as one built-in preset rather than exposing every filter parameter. This keeps ordinary cover configuration manageable while allowing the complete correction to be switched off.
 
-## Background modes
+### Background modes
 
 The `background.mode` setting supports two modes:
 
@@ -90,7 +94,7 @@ The `background.mode` setting supports two modes:
 
 The central photo band is assembled independently of the shared background. The shared-image mode then fills only the upper and lower masked areas and restores the diagonal separators.
 
-## Optional color treatment
+### Optional color treatment
 
 The enhancement tool is independent of the main cover builder. It takes an already generated cover and the shared background specified by the cover YAML, then creates one or more vivid alternatives.
 
@@ -111,7 +115,7 @@ These are deliberately optional treatments, not a new default. Inspect the compa
 
 The main cover YAML also contains a `modules` section with `satellite` and `enhancement` declarations, both set to `enabled: false`. These are reserved extension points for discussion only: the builder does not execute them. The enhancement command remains separate, and the legacy `satellite.py` script is not changed.
 
-## Tests
+### Tests
 
 Run the standard-library tests from the repository root:
 
@@ -132,17 +136,17 @@ The suite includes:
 
 The integration tests create temporary synthetic images and do not modify the repository's source photographs or generated cover.
 
-## GitHub Actions
+### GitHub Actions
 
 `hackaday-cover.yml` runs manually from the Actions tab. It installs the project dependencies, runs the tests, builds the example cover, checks that the output is 1950×700, commits the generated PNG to `main` when it has changed, and uploads the source images and generated cover as artifacts.
 
 The workflow has `contents: write` permission because it publishes the generated cover to the repository. It does not replace the source photographs. The workflow was run successfully on 15 December 2026 after the expanded test suite was added. All test, build, output-verification, Git publication, and artifact-upload steps passed.
 
-## Preserved experiments
+### Preserved experiments
 
 The earlier `add-background.py`, `enhancement.py`, and `satellite.py` scripts remain preserved under `experiments/legacy/`. The background-replacement logic is represented in the main package. The optional enhancement module reuses the color-treatment algorithm from the legacy experiment, with paths and geometry taken from YAML rather than fixed constants. It remains separate from the main builder. `satellite.py` is still an archived experiment tied to one particular photograph and its manually drawn mask; it has not been modified or integrated.
 
-## ⚖️ Licensing and rights
+### ⚖️ Licensing and rights
 
 The original source code, documentation, configuration files, and other original materials in this repository are distributed under the [LICENSE](LICENSE) (CC BY 4.0).
 
@@ -154,15 +158,11 @@ Third-party photographs, images, fonts, and other materials remain subject to th
 
 Please read the [LICENSE](LICENSE) before copying or adapting the project's materials.
 
-## Planned work
+### Planned work
 
-- Visual comparison with the original 1950×700 cover is complete; no visible discrepancies were found.
-- The expanded automated test suite passed in the manually triggered GitHub Actions workflow on 15 December 2026. The build, output verification, Git publication, and both artifact uploads also completed successfully.
-- The YAML configuration reference has been added. Prepare a small set of clearly documented, reusable example configurations without assuming that project-specific photographs are freely redistributable.
-- Review the optional enhancement presets on additional cover images before treating them as general-purpose defaults.
-- Keep `satellite.py` archived unless a separate reusable use case is identified.
+Open tasks, reviews, and the remaining work sequence are tracked in [Issue #1](https://github.com/eaststandart/techlab-hackaday-cover/issues/1).
 
-## 🤝 Co-authorship and contributions
+### 🤝 Co-authorship and contributions
 
 We welcome collaboration and contributions to the project. Bug reports, suggestions for improving the tools and documentation, ideas for new features, and reusable configuration examples that may help other users are all welcome.
 
