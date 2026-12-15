@@ -2,6 +2,7 @@
 
 [Русский](README.md) | [English](README.en.md)
 
+[![GitHub Pages Status](https://img.shields.io/badge/Сайт-работает-success.svg?style=flat-square)](https://eaststandart.github.io/)
 [![Hackaday](https://img.shields.io/badge/Hackaday-профиль-orange?style=flat-square)](https://hackaday.io/eaststandart)
 [![Лицензия проекта](https://img.shields.io/github/license/eaststandart/techlab-hackaday-cover?label=Лицензия&style=flat-square&color=teal)](LICENSE)
 
