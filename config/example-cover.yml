@@ -1,0 +1,42 @@
+# Example configuration for a 1950x700 five-photo Hackaday cover.
+# All paths are relative to the repository root.
+
+output:
+  path: _actions/hackaday-cover/output/hackaday-cover-1950x700.png
+  format: PNG
+  optimize: true
+
+canvas:
+  width: 1950
+  height: 700
+  reference_width: 1400
+  reference_height: 500
+  photo_band_height: 320
+  divider:
+    color: [248, 248, 246]
+    width: 6
+
+layout:
+  # Coordinates are defined on the 1400x500 reference canvas and scaled
+  # to the output dimensions, preserving the original composition.
+  top: [0, 340, 620, 900, 1180, 1400]
+  bottom: [0, 260, 540, 820, 1100, 1400]
+
+background:
+  # The current builder creates a blurred extension of each photo.
+  # It does not use a separate background image.
+  mode: blurred_photo
+  blur_radius: 26
+  brightness: 0.72
+
+photos:
+  - path: _actions/hackaday-cover/assets/source/01.jpg
+    centering: [0.60, 0.52]
+  - path: _actions/hackaday-cover/assets/source/02.webp
+    centering: [0.53, 0.52]
+  - path: _actions/hackaday-cover/assets/source/03.webp
+    centering: [0.50, 0.50]
+  - path: _actions/hackaday-cover/assets/source/04.webp
+    centering: [0.50, 0.50]
+  - path: _actions/hackaday-cover/assets/source/05.webp
+    centering: [0.50, 0.50]
