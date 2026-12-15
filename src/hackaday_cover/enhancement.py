@@ -241,7 +241,7 @@ def build_enhancements(config, cover_config, root=PROJECT_ROOT):
     results = []
     for name in variants:
         result = build_variant(original, workshop, geometry, VARIANTS[name])
-        target = output_dir / f"hackaday-cover-{name}-{width}x{height}.png"
+        target = output_dir / f"hackaday-cover-{width}x{height}-enhancement-{name}.png"
         if target.resolve() == source_path.resolve():
             raise ValueError("Выходной файл не должен совпадать с исходной обложкой.")
         result.save(target, "PNG", optimize=True)
@@ -268,10 +268,10 @@ def build_enhancements(config, cover_config, root=PROJECT_ROOT):
             image.resize((thumb_width, thumb_height), Image.Resampling.LANCZOS),
             (x, y + header),
         )
-    comparison = output_dir / "hackaday-cover-enhancement-comparison.jpg"
+    comparison = output_dir / f"hackaday-cover-{width}x{height}-enhancement-comparison.jpg"
     sheet.save(comparison, "JPEG", quality=96, optimize=True)
     print(f"[hackaday-cover-enhancement] comparison={comparison}")
-    return [output_dir / f"hackaday-cover-{name}-{width}x{height}.png" for name in variants], comparison
+    return [output_dir / f"hackaday-cover-{width}x{height}-enhancement-{name}.png" for name in variants], comparison
 
 
 def main():
