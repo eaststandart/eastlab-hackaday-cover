@@ -13,10 +13,10 @@ reusable Python package and uses a YAML configuration. The repository currently
 contains the five source photographs used by the example configuration and
 the shared background image `assets/background/bkg.jpg`.
 
-The builder has not yet been verified against the original finished cover.
-The immediate task is to run the tests and build the 1950×700 image, then
-compare its geometry, photo crops, central band, background, and separators
-with the original result.
+The generated 1950×700 image was visually compared with the previous
+finished cover. The five photo panels, crops, central band, background, and
+diagonal separators show no visible discrepancies. This was a visual review,
+not a pixel-by-pixel image-diff or SSIM measurement.
 
 The project is not yet a general-purpose editor. The example configuration
 documents one established diagonal-panel layout.
@@ -112,14 +112,17 @@ the output is 1950×700, and uploads the source images and generated cover as
 artifacts.
 
 The workflow has read-only repository permissions. It does not commit generated
-files or replace source images. It has been added but has not yet been run.
+files or replace source images. It was run successfully on 15 December 2026;
+all build and output-verification steps passed.
 
 ## Preserved experiments
 
 The earlier `add-background.py`, `enhancement.py`, and `satellite.py`
-scripts are preserved under `experiments/legacy/`. They contain
-project-specific paths and assumptions, so they are retained as references
-rather than presented as general-purpose commands.
+scripts are preserved under `experiments/legacy/`. The background-replacement
+logic is represented in the main package. The enhancement and satellite
+algorithms remain separate experiments and have not been folded into the
+builder. Their path constants refer to the former `_actions/hackaday-cover/`
+layout, so the archived scripts are references, not directly runnable commands.
 
 ## Planned work
 
