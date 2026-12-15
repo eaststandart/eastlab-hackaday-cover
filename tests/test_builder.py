@@ -22,9 +22,13 @@ class BackgroundMaskTests(unittest.TestCase):
 
             apply_image_background(
                 canvas,
-                {"path": "background.png", "blur_radius": 0, "divider": {
-                    "color": [255, 255, 255], "width": 3
-                }},
+                {
+                    "path": "background.png",
+                    "blur_radius": 0,
+                    "brightness": 1.0,
+                    "color": 1.0,
+                    "divider": {"color": [255, 255, 255], "width": 3},
+                },
                 root,
                 (100, 80),
                 20,
