@@ -1,5 +1,7 @@
 # TechLab Hackaday Cover
 
+[![Лицензия проекта](https://img.shields.io/github/license/eaststandart/techlab-hackaday-cover?label=Лицензия&style=flat-square&color=teal)](LICENSE)
+
 Open-source tools for preparing cover images for Hackaday projects.
 
 The project grew out of a practical need: preparing clear, consistent project covers from photographs of real hardware. The goal is to make the workflow repeatable and accessible to other Hackaday authors.
@@ -136,6 +138,14 @@ The workflow has `contents: write` permission because it publishes the generated
 
 The earlier `add-background.py`, `enhancement.py`, and `satellite.py` scripts remain preserved under `experiments/legacy/`. The background-replacement logic is represented in the main package. The optional enhancement module reuses the color-treatment algorithm from the legacy experiment, with paths and geometry taken from YAML rather than fixed constants. It remains separate from the main builder. `satellite.py` is still an archived experiment tied to one particular photograph and its manually drawn mask; it has not been modified or integrated.
 
+## License and attribution
+
+The original code, documentation, configuration files, and other original materials in this repository are licensed under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE) license.
+
+You are free to share and adapt these materials for any purpose, provided that appropriate credit is given and a link to the license is included.
+
+This license applies only to materials for which the project has the necessary rights. Third-party photographs, images, fonts, and other materials remain subject to the rights and license terms of their respective owners and are not relicensed under CC BY 4.0 by this repository.
+
 ## Planned work
 
 - Visual comparison with the original 1950×700 cover is complete; no visible discrepancies were found.
@@ -143,6 +153,5 @@ The earlier `add-background.py`, `enhancement.py`, and `satellite.py` scripts re
 - The YAML configuration reference has been added. Prepare a small set of clearly documented, reusable example configurations without assuming that project-specific photographs are freely redistributable.
 - Review the optional enhancement presets on additional cover images before treating them as general-purpose defaults.
 - Keep `satellite.py` archived unless a separate reusable use case is identified.
-- Decide on a license and complete publication documentation.
 
 Contributions and ideas are welcome as the project develops.
