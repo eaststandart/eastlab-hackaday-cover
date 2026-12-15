@@ -133,6 +133,35 @@ class BuildCoverTests(unittest.TestCase):
                     with self.subTest(panel_x=x):
                         self.assertEqual(result.convert("RGB").getpixel((x, 200)), expected_color)
 
+    def test_photo_processing_can_be_disabled(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            config, colors = self._make_config(root)
+            config["photo_processing"] = False
+
+            with patch(
+                "hackaday_cover.builder.enhance_photo",
+                side_effect=AssertionError("Photo correction should be skipped"),
+            ):
+                output_path = build_cover(config, root)
+
+            with Image.open(output_path) as result:
+                for x, expected_color in zip([75, 250, 450, 650, 875], colors):
+                    with self.subTest(panel_x=x):
+                        self.assertEqual(
+                            result.convert("RGB").getpixel((x, 200)),
+                            expected_color,
+                        )
+
+    def test_photo_processing_must_be_boolean(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            config, _ = self._make_config(root)
+            config["photo_processing"] = "off"
+
+            with self.assertRaisesRegex(ValueError, "photo_processing"):
+                build_cover(config, root)
+
     def test_missing_photo_path_is_reported(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
