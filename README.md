@@ -26,10 +26,10 @@
 
 <pre>
 [techlab-hackaday-cover]
-├── 📂 <a href=".github/workflows/">.github/workflows/</a>       # Сценарии автоматизации GitHub Actions
+├── 📂 <a href=".github/workflows/">.github/workflows/</a>         # Сценарии автоматизации GitHub Actions
 ├── 📂 <a href="assets/">assets/</a>
-│   ├── 📂 <a href="assets/source/">source/</a>                 # Исходные фотографии для сборки обложки
-│   ├── 📂 <a href="assets/background/">background/</a>           # Фоновые изображения
+│   ├── 📂 <a href="assets/source/">source/</a>                # Исходные фотографии для сборки обложки
+│   ├── 📂 <a href="assets/background/">background/</a>            # Фоновые изображения
 │   └── 📂 <a href="assets/reference/">reference/</a>             # Референсы, рабочие материалы и исходники изображений
 ├── 📂 <a href="config/">config/</a>                             # Основные YAML-конфигурации
 ├── 📂 <a href="docs/">docs/</a>                                 # Техническая документация
