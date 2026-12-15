@@ -1,0 +1,84 @@
+# ==============================================================================
+# @module  hackaday-cover.yml
+# @about   Ручная сборка обложки Hackaday по YAML-конфигурации.
+# @purpose Проверяет основной пакет, собирает изображение и публикует его как artifact.
+# @author  TechLab
+# @version 1.0.0
+# ==============================================================================
+
+name: "Hackaday Cover — Build"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hackaday-cover-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Run tests
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+
+      - name: Build cover
+        run: python scripts/build-cover.py --config config/example-cover.yml
+
+      - name: Verify output image
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+
+          output = Path("output/hackaday-cover-1950x700.png")
+          if not output.is_file():
+              raise SystemExit(f"Output file was not created: {output}")
+
+          with Image.open(output) as image:
+              if image.size != (1950, 700):
+                  raise SystemExit(
+                      f"Expected 1950x700, got {image.width}x{image.height}"
+                  )
+              image.verify()
+
+          print(f"[hackaday-cover] Verified: {output} (1950x700)")
+          PY
+
+      - name: Upload source images
+        uses: actions/upload-artifact@v4
+        with:
+          name: hackaday-cover-source-images
+          path: |
+            assets/background/bkg.jpg
+            assets/source/01.jpg
+            assets/source/02.webp
+            assets/source/03.webp
+            assets/source/04.webp
+            assets/source/05.webp
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload generated cover
+        uses: actions/upload-artifact@v4
+        with:
+          name: hackaday-cover-1950x700
+          path: output/hackaday-cover-1950x700.png
+          if-no-files-found: error
+          retention-days: 7
