@@ -123,6 +123,7 @@ class BuildCoverTests(unittest.TestCase):
             self.assertTrue(output_path.is_file())
             with Image.open(output_path) as result:
                 self.assertEqual(result.size, (1000, 400))
+                self.assertEqual(result.format, "PNG")
                 sample_x = [75, 250, 450, 650, 875]
                 for x, expected_color in zip(sample_x, colors):
                     with self.subTest(panel_x=x):
