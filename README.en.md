@@ -34,7 +34,10 @@ A separate demonstration tool shows the possibility of applying additional proce
 │   ├── 📂 <a href="assets/background/">background/</a>       # Background images
 │   └── 📂 <a href="assets/reference/">reference/</a>        # References, working materials, and image sources
 ├── 📂 <a href="config/">config/</a>               # Main YAML configurations
-├── 📂 <a href="docs/">docs/</a>                 # Technical documentation
+├── 📂 <a href="docs/">docs/</a>                 # Documentation and local setup
+│   ├── 📄 <a href="docs/configuration.md">configuration.md</a>  # YAML configuration reference
+│   ├── 📄 <a href="docs/local-build.md">local-build.md</a>     # Local setup and build guide
+│   └── 📄 <a href="docs/requirements.txt">requirements.txt</a>  # Python dependencies
 ├── 📂 <a href="examples/configs/">examples/configs/</a>     # Example YAML configurations
 ├── 📂 <a href="experiments/legacy/">experiments/legacy/</a>   # Archived experimental scripts
 ├── 📂 <a href="output/">output/</a>               # Build and processing results
@@ -44,7 +47,6 @@ A separate demonstration tool shows the possibility of applying additional proce
 ├── 📄 <a href="README.md">README.md</a>             # Main documentation in Russian
 ├── 📄 <a href="README.en.md">README.en.md</a>          # Documentation in English
 ├── 📄 <a href="LICENSE">LICENSE</a>               # Project license
-└── 📄 <a href="requirements.txt">requirements.txt</a>      # Python dependencies
 </pre>
 
 #### Directory purposes
@@ -54,50 +56,19 @@ A separate demonstration tool shows the possibility of applying additional proce
 * **`assets/background/`** — Background images referenced by cover configurations.
 * **`assets/reference/`** — Visual references, working materials, and intermediate images. These are not inputs to the standard build unless explicitly referenced in a configuration.
 * **`config/`** — Main YAML configurations: the cover-build example and a separate configuration for the demonstration enhancement tool.
-* **`docs/`** — Documentation describing the available YAML configuration options and structure.
+* **`docs/`** — YAML configuration reference, local setup guide, and Python dependency list.
 * **`examples/configs/`** — Reusable YAML configuration examples. Image paths are placeholders and must be replaced with paths to the user's own files.
 * **`experiments/legacy/`** — Preserved scripts from individual experiments. They are not part of the standard build process.
 * **`output/`** — Destination for generated covers and additional-processing results.
 * **`scripts/`** — Executable entry points for building a cover and running the separate enhancement tool.
 * **`src/hackaday_cover/`** — Python package source code for background preparation, photo layout, image building, and additional processing.
 * **`tests/`** — Automated tests covering layout geometry, cover generation, and additional-processing functions.
-### Requirements
+### Running the project
 
-- Python 3.12
-- Pillow
-- PyYAML
+The primary workflow is **Hackaday Cover — Build**, launched manually from the GitHub Actions tab. It installs dependencies, runs tests, builds the cover, and publishes the generated PNG to the repository. No local setup is required.
 
-Install dependencies:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-### Building a cover
-
-The repository includes the five photographs and background referenced by `config/example-cover.yml`.
-
-Run from the repository root:
-
-```bash
-python scripts/build-cover.py
-```
-
-To select another configuration:
-
-```bash
-python scripts/build-cover.py --config config/my-cover.yml
-```
-
-The example configuration writes:
-
-```text
-output/hackaday-cover-1950x700.png
-```
-
-To create another cover, copy `config/example-cover.yml`, change the image paths and any composition settings you need, then pass the new file with `--config`. Paths in the YAML configuration are relative to the repository root.
-
-#### Main settings
+To build covers on your own computer, follow the [local setup and build guide](docs/local-build.md).
+### Main settings
 
 - `output` — output file name, format, and optimization.
 - `photo_processing` — one simple switch: `true` applies the built-in photo correction; `false` keeps the source photo colors without that correction. The default is `true`, so older configurations continue to work.
