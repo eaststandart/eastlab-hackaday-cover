@@ -4,7 +4,9 @@
 
 ---
 
-# TechLab Hackaday Cover
+<h1 align="center">
+    TechLab Hackaday Cover
+</h1>
 
 <p align="center">
     <i>Инструменты с открытым исходным кодом для подготовки обложек проектов на Hackaday.</i>
