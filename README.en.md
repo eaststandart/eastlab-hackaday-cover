@@ -28,23 +28,23 @@ A separate demonstration tool shows the possibility of applying additional proce
 
 <pre>
 [techlab-hackaday-cover]
-├── 📂 <a href=".github/workflows/">.github/workflows/</a>       # GitHub Actions workflows
+├── 📂 <a href=".github/workflows/">.github/workflows/</a>    # GitHub Actions workflows
 ├── 📂 <a href="assets/">assets/</a>
-│   ├── 📂 <a href="assets/source/">source/</a>                 # Source photographs used to build covers
-│   ├── 📂 <a href="assets/background/">background/</a>           # Background images
-│   └── 📂 <a href="assets/reference/">reference/</a>             # References, working materials, and image sources
-├── 📂 <a href="config/">config/</a>                             # Main YAML configurations
-├── 📂 <a href="docs/">docs/</a>                                 # Technical documentation
-├── 📂 <a href="examples/configs/">examples/configs/</a>           # Example YAML configurations
-├── 📂 <a href="experiments/legacy/">experiments/legacy/</a>         # Archived experimental scripts
-├── 📂 <a href="output/">output/</a>                             # Build and processing results
-├── 📂 <a href="scripts/">scripts/</a>                           # Build and processing entry-point scripts
-├── 📂 <a href="src/hackaday_cover/">src/hackaday_cover/</a>         # Python package source code
-├── 📂 <a href="tests/">tests/</a>                               # Automated tests
-├── 📄 <a href="README.md">README.md</a>                         # Main documentation in Russian
-├── 📄 <a href="README.en.md">README.en.md</a>                   # Documentation in English
-├── 📄 <a href="LICENSE">LICENSE</a>                             # Project license
-└── 📄 <a href="requirements.txt">requirements.txt</a>             # Python dependencies
+│   ├── 📂 <a href="assets/source/">source/</a>           # Source photographs used to build covers
+│   ├── 📂 <a href="assets/background/">background/</a>       # Background images
+│   └── 📂 <a href="assets/reference/">reference/</a>        # References, working materials, and image sources
+├── 📂 <a href="config/">config/</a>               # Main YAML configurations
+├── 📂 <a href="docs/">docs/</a>                 # Technical documentation
+├── 📂 <a href="examples/configs/">examples/configs/</a>     # Example YAML configurations
+├── 📂 <a href="experiments/legacy/">experiments/legacy/</a>   # Archived experimental scripts
+├── 📂 <a href="output/">output/</a>               # Build and processing results
+├── 📂 <a href="scripts/">scripts/</a>              # Build and processing entry-point scripts
+├── 📂 <a href="src/hackaday_cover/">src/hackaday_cover/</a>   # Python package source code
+├── 📂 <a href="tests/">tests/</a>                # Automated tests
+├── 📄 <a href="README.md">README.md</a>             # Main documentation in Russian
+├── 📄 <a href="README.en.md">README.en.md</a>          # Documentation in English
+├── 📄 <a href="LICENSE">LICENSE</a>               # Project license
+└── 📄 <a href="requirements.txt">requirements.txt</a>      # Python dependencies
 </pre>
 
 #### Directory purposes
