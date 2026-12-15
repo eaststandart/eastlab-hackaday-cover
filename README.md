@@ -121,8 +121,9 @@ the output is 1950×700, and uploads the source images and generated cover as
 artifacts.
 
 The workflow has read-only repository permissions. It does not commit generated
-files or replace source images. It was run successfully on 15 December 2026;
-all build and output-verification steps passed.
+files or replace source images. It was run successfully on 15 December 2026 after
+the expanded test suite was added. All test, build, output-verification, and
+artifact-upload steps passed.
 
 ## Preserved experiments
 
