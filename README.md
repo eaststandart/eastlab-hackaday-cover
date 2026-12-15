@@ -12,7 +12,7 @@ The generated 1950×700 image was visually compared with the previous finished c
 
 An optional vivid color-treatment tool is being added separately from the main builder. It creates alternative versions of an existing cover and never overwrites the original image.
 
-The project is not yet a general-purpose editor. The example configuration documents one established diagonal-panel layout.
+The optional enhancement command is available separately from the main builder. The project is not yet a general-purpose editor; the example configuration documents one established diagonal-panel layout.
 
 ## Repository structure
 
