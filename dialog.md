@@ -33,34 +33,47 @@
 
 ```text
 techlab-hackaday-cover/
-├── README.md
-├── dialog.md
-├── requirements.txt
-├── .github/
-│   └── workflows/
-│       └── hackaday-cover.yml
-├── config/
-│   └── example-cover.yml
-├── src/
-│   └── hackaday_cover/
-│       ├── __init__.py
-│       ├── builder.py
-│       ├── layout.py
-│       └── background.py
-├── scripts/
-│   └── build-cover.py
+├── .github/workflows/
+│   └── hackaday-cover.yml
 ├── assets/
-│   ├── source/
-│   └── background/
-├── output/
-├── tests/
+│   ├── background/
+│   ├── reference/
+│   └── source/
+├── config/
+│   ├── enhancement.yml
+│   └── example-cover.yml
 ├── docs/
-└── experiments/
-    └── legacy/
+│   ├── architecture.md
+│   └── configuration.md
+├── examples/
+│   └── README.md
+├── experiments/legacy/
+│   ├── add-background.py
+│   ├── enhancement.py
+│   └── satellite.py
+├── output/
+├── scripts/
+│   ├── build-cover.py
+│   └── enhance-cover.py
+├── src/hackaday_cover/
+│   ├── __init__.py
+│   ├── background.py
+│   ├── builder.py
+│   ├── enhancement.py
+│   └── layout.py
+├── tests/
+│   ├── test_builder.py
+│   ├── test_enhancement.py
+│   └── test_layout.py
+├── README.md
+├── README.en.md
+├── dialog.md
+├── LICENSE
+└── requirements.txt
 ```
 
-В этой схеме перечислены текущие основные элементы. Каталоги и файлы для будущих этапов добавлять по мере реализации, а не создавать заранее только ради соответствия предполагаемой структуре.
-
+Перечень отражает текущую структуру репозитория. Содержимое `assets/` и `output/` не раскрывается по отдельным файлам; новые каталоги и файлы добавлять по мере реализации, а не заранее.
+ 
 ## Принципы работы
 
 - Сначала проверять сохранение исходного результата, затем расширять возможности.
