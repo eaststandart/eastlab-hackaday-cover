@@ -10,7 +10,7 @@ The project grew out of a practical need: preparing clear, consistent project co
 
 The generated 1950×700 image was visually compared with the previous finished cover. The five photo panels, crops, central band, background, and diagonal separators show no visible discrepancies. This was a visual review, not a pixel-by-pixel image-diff or SSIM measurement.
 
-An optional vivid color-treatment tool is being added separately from the main builder. It creates alternative versions of an existing cover and never overwrites the original image.
+An optional vivid color-treatment tool is available separately from the main builder. It creates alternative versions of an existing cover and never overwrites the original image.
 
 The optional enhancement command is available separately from the main builder. The project is not yet a general-purpose editor; the example configuration documents one established diagonal-panel layout.
 
