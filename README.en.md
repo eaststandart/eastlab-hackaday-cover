@@ -4,7 +4,9 @@
 
 ---
 
-# TechLab Hackaday Cover
+<h1 align="center">
+    TechLab Hackaday Cover
+</h1>
 
 <p align="center">
     <i>Open-source tools for preparing cover images for Hackaday projects.</i>
