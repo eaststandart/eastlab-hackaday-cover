@@ -16,7 +16,14 @@ project-specific experiments.
 - `tests/` contains automated checks for reusable logic and tool behavior.
 
 The enhancement tool derives its panel geometry and background path from the
-selected cover configuration. Its presets remain optional and do not alter the
-main builder's output. Image-processing algorithms should be changed only in
-separate, reviewable steps with image comparisons against known reference
-outputs.
+selected cover configuration. It remains a separate post-processing command and
+does not alter the main builder's output.
+
+The `modules` section in the example YAML is currently declarative only. Both
+`satellite` and `enhancement` are set to `enabled: false`; the builder does not
+load these entries or execute modules from them. This records a possible future
+extension point without changing the current processing pipeline. The legacy
+`satellite.py` file is intentionally left untouched.
+
+Image-processing algorithms should be changed only in separate, reviewable steps
+with image comparisons against known reference outputs.
