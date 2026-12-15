@@ -8,22 +8,27 @@ repeatable and accessible to other Hackaday authors.
 
 ## Project status
 
-**Early development.** The five-panel cover builder now uses a reusable Python
-package and a YAML configuration. Its current composition and image-processing
-steps are based on the original TechLab workflow.
+**Early development.** The five-photo cover builder has been separated into a
+reusable Python package and uses a YAML configuration. The repository currently
+contains the five source photographs used by the example configuration and
+the shared background image `assets/background/bkg.jpg`.
+
+The builder has not yet been verified against the original finished cover.
+The immediate task is to run the tests and build the 1950×700 image, then
+compare its geometry, photo crops, central band, background, and separators
+with the original result.
 
 The project is not yet a general-purpose editor. The example configuration
-documents one established diagonal-panel layout. Project-specific photographs
-and backgrounds are intentionally not included.
+documents one established diagonal-panel layout.
 
 ## Repository structure
 
 - `src/hackaday_cover/` — reusable image-processing package.
 - `scripts/` — command-line entry points.
 - `config/` — YAML configurations for individual covers.
-- `assets/` — local source photographs and backgrounds.
+- `assets/source/` — the five source photographs used by the current example.
+- `assets/background/` — the shared background image used by the example.
 - `output/` — generated images.
-- `examples/` — example usage.
 - `experiments/legacy/` — preserved standalone experiments from the original
   workflow; not part of the supported build command.
 - `tests/` — automated checks.
@@ -43,11 +48,10 @@ python -m pip install -r requirements.txt
 
 ## Building a cover
 
-1. Copy your photographs into `assets/source/`.
-2. Put the shared background image into `assets/background/` if using
-   `background.mode: image`.
-3. Edit `config/example-cover.yml` or create your own YAML file.
-4. Run from the repository root:
+The repository includes the five photographs and background referenced by
+`config/example-cover.yml`.
+
+Run from the repository root:
 
 ```bash
 python scripts/build-cover.py
@@ -59,9 +63,17 @@ To select another configuration:
 python scripts/build-cover.py --config config/my-cover.yml
 ```
 
-The example expects five photographs named `01.jpg`, `02.webp` through
-`05.webp`, and `assets/background/bkg.jpg`. Replace these paths and names
-with your own files as needed.
+The example configuration writes:
+
+```text
+output/hackaday-cover-1950x700.png
+```
+
+To use your own materials, place the photographs and optional background in
+the repository (or update their paths in your YAML file), then edit a copy of
+`config/example-cover.yml`. The configuration defines output dimensions,
+panel geometry, photo paths and centering, background mode, and image
+adjustments.
 
 ## Background modes
 
@@ -87,6 +99,10 @@ Run the standard-library tests from the repository root:
 PYTHONPATH=src python -m unittest discover -s tests
 ```
 
+The current test suite contains an initial check of the panel-boundary
+calculation. It does not yet verify the complete rendered cover or establish
+visual equivalence with the original image.
+
 ## Preserved experiments
 
 The earlier `add-background.py`, `enhancement.py`, and `satellite.py`
@@ -94,14 +110,15 @@ scripts are preserved under `experiments/legacy/`. They contain
 project-specific paths and assumptions, so they are retained as references
 rather than presented as general-purpose commands.
 
-## Next steps
+## Planned work
 
-- Verify the refactored builder against the original cover using the original
-  local photographs and background.
-- Generalize layouts and per-photo settings.
+- Verify the refactored builder against the original 1950×700 cover.
+- Fix only discrepancies confirmed by that comparison and expand automated
+  tests.
+- Document custom YAML configurations and prepare redistributable examples.
 - Refactor the enhancement and satellite experiments into configurable tools.
 - Add manually triggered GitHub Actions that produce downloadable artifacts
   without overwriting source images.
-- Add redistributable demonstration assets and usage documentation.
+- Decide on a license and complete publication documentation.
 
 Contributions and ideas are welcome as the project develops.
