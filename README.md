@@ -137,8 +137,9 @@ layout, so the archived scripts are references, not directly runnable commands.
 
 - Visual comparison with the original 1950×700 cover is complete; no visible
   discrepancies were found.
-- Run the expanded automated test suite in the manually triggered GitHub Actions
-  workflow and address any failures before adding more functionality.
+- The expanded automated test suite passed in the manually triggered GitHub Actions
+  workflow on 15 December 2026. The build, output verification, and both artifact uploads
+  also completed successfully.
 - Document custom YAML configurations and prepare redistributable examples.
 - Refactor the enhancement and satellite experiments into configurable tools
   before adding their dedicated workflows.
