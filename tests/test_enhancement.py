@@ -73,6 +73,14 @@ class EnhancementIntegrationTests(unittest.TestCase):
             self.assertEqual(source.read_bytes(), before)
             self.assertEqual(len(outputs), 1)
             self.assertTrue(outputs[0].is_file())
+            self.assertEqual(
+                outputs[0].name,
+                "hackaday-cover-200x100-enhancement-shelf-vivid.png",
+            )
+            self.assertEqual(
+                comparison.name,
+                "hackaday-cover-200x100-enhancement-comparison.jpg",
+            )
             self.assertTrue(comparison.is_file())
             with Image.open(outputs[0]) as result:
                 self.assertEqual(result.size, (200, 100))
