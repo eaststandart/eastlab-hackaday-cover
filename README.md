@@ -2,8 +2,6 @@
 [![Hackaday](https://img.shields.io/badge/Hackaday-профиль-orange?style=flat-square)](https://hackaday.io/eaststandart)
 [![Лицензия проекта](https://img.shields.io/github/license/eaststandart/techlab-hackaday-cover?label=Лицензия&style=flat-square&color=teal)](LICENSE)
 
----
-
 <h1 align="center">
     TechLab Hackaday Cover
 </h1>
