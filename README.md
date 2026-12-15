@@ -3,156 +3,158 @@
 [![Hackaday](https://img.shields.io/badge/Hackaday-профиль-orange?style=flat-square)](https://hackaday.io/eaststandart)
 [![Лицензия проекта](https://img.shields.io/github/license/eaststandart/techlab-hackaday-cover?label=Лицензия&style=flat-square&color=teal)](LICENSE)
 
-Open-source tools for preparing cover images for Hackaday projects.
+[Русский](README.md) | [English](README.en.md)
 
-The project grew out of a practical need: preparing clear, consistent project covers from photographs of real hardware. The goal is to make the workflow repeatable and accessible to other Hackaday authors.
+Инструменты с открытым исходным кодом для подготовки обложек проектов на Hackaday.
 
-## Project status
+Проект появился из практической задачи: создавать аккуратные и единообразные обложки проектов на основе фотографий реальных устройств. Цель — сделать этот процесс воспроизводимым и доступным другим авторам на Hackaday.
 
-**Early development.** The five-photo cover builder has been separated into a reusable Python package and uses a YAML configuration. The repository currently contains the five source photographs used by the example configuration and the shared background image `assets/background/bkg.jpg`.
+## Состояние проекта
 
-The generated 1950×700 image was visually compared with the previous finished cover. The five photo panels, crops, central band, background, and diagonal separators show no visible discrepancies. This was a visual review, not a pixel-by-pixel image-diff or SSIM measurement.
+**Ранняя стадия разработки.** Сборщик обложек из пяти фотографий выделен в повторно используемый пакет Python и использует YAML-конфигурацию. Сейчас в репозитории находятся пять исходных фотографий, используемых в примере конфигурации, и общее фоновое изображение `assets/background/bkg.jpg`.
 
-An optional vivid color-treatment tool is available separately from the main builder. It creates alternative versions of an existing cover and never overwrites the original image. Output names include the canvas dimensions, the `enhancement` marker, and the selected preset.
+Сгенерированное изображение размером 1950×700 было визуально сравнено с предыдущей готовой обложкой. Видимых различий в пяти фотопанелях, кадрировании, центральной полосе, фоне и диагональных разделителях не обнаружено. Это была визуальная проверка, а не попиксельное сравнение изображений или измерение SSIM.
 
-The optional enhancement command is available separately from the main builder. The project is not yet a general-purpose editor; the example configuration documents one established diagonal-panel layout.
+Дополнительный инструмент обработки цвета доступен отдельно от основного сборщика. Он создаёт альтернативные варианты уже готовой обложки и не перезаписывает исходное изображение. В именах результатов указываются размеры холста, маркер `enhancement` и выбранный пресет.
 
-## Repository structure
+Команда дополнительной обработки также запускается отдельно от основного сборщика. Проект пока не является универсальным редактором: пример конфигурации описывает один реализованный вариант компоновки с диагональными панелями.
 
-- `src/hackaday_cover/` — reusable image-processing package, including the optional enhancement module.
-- `scripts/` — command-line entry points for building and optionally enhancing a cover.
-- `config/` — YAML configurations for individual covers and optional processing.
-- `assets/source/` — the five source photographs used by the current example.
-- `assets/background/` — background images used by the example and retained source variants.
-- `output/` — generated images.
-- `experiments/legacy/` — preserved standalone experiments from the original workflow; not part of the main build command.
-- `tests/` — automated checks.
-- `docs/` — architecture and YAML configuration notes.
-- `.github/workflows/` — manually triggered GitHub Actions.
+## Структура репозитория
 
-## Requirements
+- `src/hackaday_cover/` — повторно используемый пакет обработки изображений, включая дополнительный модуль улучшения цвета.
+- `scripts/` — команды для сборки обложки и её дополнительной обработки.
+- `config/` — YAML-конфигурации отдельных обложек и дополнительных операций.
+- `assets/source/` — пять исходных фотографий, используемых в текущем примере.
+- `assets/background/` — фоновые изображения, используемые в примере, и сохранённые варианты исходного фона.
+- `output/` — сгенерированные изображения.
+- `experiments/legacy/` — сохранённые отдельные эксперименты из первоначального процесса; они не входят в основную команду сборки.
+- `tests/` — автоматизированные проверки.
+- `docs/` — описание архитектуры и YAML-конфигурации.
+- `.github/workflows/` — GitHub Actions, запускаемые вручную.
+
+## Требования
 
 - Python 3.12
 - Pillow
 - PyYAML
 
-Install dependencies:
+Установка зависимостей:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## Building a cover
+## Сборка обложки
 
-The repository includes the five photographs and background referenced by `config/example-cover.yml`.
+В репозитории находятся пять фотографий и фоновое изображение, указанные в `config/example-cover.yml`.
 
-Run from the repository root:
+Запуск из корневого каталога репозитория:
 
 ```bash
 python scripts/build-cover.py
 ```
 
-To select another configuration:
+Чтобы выбрать другую конфигурацию:
 
 ```bash
 python scripts/build-cover.py --config config/my-cover.yml
 ```
 
-The example configuration writes:
+Пример конфигурации создаёт файл:
 
 ```text
 output/hackaday-cover-1950x700.png
 ```
 
-To create another cover, copy `config/example-cover.yml`, change the image paths and any composition settings you need, then pass the new file with `--config`. Paths in the YAML configuration are relative to the repository root.
+Чтобы создать другую обложку, скопируйте `config/example-cover.yml`, измените пути к изображениям и необходимые параметры композиции, а затем передайте новый файл через `--config`. Пути в YAML-конфигурации указываются относительно корневого каталога репозитория.
 
-### Main settings
+### Основные настройки
 
-- `output` — output file name, format, and optimization.
-- `photo_processing` — one simple switch: `true` applies the built-in photo correction; `false` keeps the source photo colors without that correction. The default is `true`, so older configurations continue to work.
-- `canvas` and `layout` — output size, central photo-band height, and panel geometry. Layout coordinates use the reference canvas dimensions.
-- `photos` — source image paths and crop positioning. Each photo is fitted to the required 16:9 panel format.
-- `background` — background mode and its image adjustments.
+- `output` — имя выходного файла, формат и параметры оптимизации.
+- `photo_processing` — простой переключатель: значение `true` включает встроенную коррекцию фотографий, а `false` сохраняет исходные цвета без этой коррекции. Значение по умолчанию — `true`, поэтому прежние конфигурации продолжают работать.
+- `canvas` и `layout` — размер выходного изображения, высота центральной полосы с фотографиями и геометрия панелей. Координаты компоновки задаются относительно эталонного холста.
+- `photos` — пути к исходным изображениям и настройки кадрирования. Каждая фотография приводится к формату панели 16:9.
+- `background` — режим фона и настройки его изображения.
 
-See the [YAML configuration reference](docs/configuration.md) for the available keys, their behavior, units, and examples.
+Полный перечень доступных ключей, их назначение, единицы измерения и примеры приведены в [справочнике по YAML-конфигурации](docs/configuration.md).
 
-The photo correction is intentionally kept as one built-in preset rather than exposing every filter parameter. This keeps ordinary cover configuration manageable while allowing the complete correction to be switched off.
+Коррекция фотографий намеренно оформлена как один встроенный пресет, а не как набор отдельных параметров фильтров. Это упрощает обычную настройку обложки и при этом позволяет полностью отключить коррекцию.
 
-## Background modes
+## Режимы фона
 
-The `background.mode` setting supports two modes:
+Параметр `background.mode` поддерживает два режима:
 
-- `image` — uses one shared image for the upper and lower areas. The central strip containing the project photographs is preserved. Configure `path`, `centering`, `blur_radius`, `brightness`, `color`, and `divider` in YAML. In this mode, `blur_radius` and divider width are measured in output pixels.
-- `blurred_photo` — fills the upper and lower areas with a blurred extension of each corresponding project photograph. This mode uses `blur_radius` and `brightness`; blur radius is scaled from the reference canvas.
+- `image` — использует одно общее изображение для верхней и нижней областей. Центральная полоса с фотографиями проекта сохраняется. В YAML настраиваются параметры `path`, `centering`, `blur_radius`, `brightness`, `color` и `divider`. В этом режиме радиус размытия `blur_radius` и ширина разделителя измеряются в выходных пикселях.
+- `blurred_photo` — заполняет верхнюю и нижнюю области размытым продолжением соответствующей фотографии проекта. Используются параметры `blur_radius` и `brightness`; радиус размытия масштабируется относительно эталонного холста.
 
-The central photo band is assembled independently of the shared background. The shared-image mode then fills only the upper and lower masked areas and restores the diagonal separators.
+Центральная полоса с фотографиями собирается независимо от общего фона. Затем режим общего изображения заполняет только верхнюю и нижнюю области по маскам и восстанавливает диагональные разделители.
 
-## Optional color treatment
+## Дополнительная обработка цвета
 
-The enhancement tool is independent of the main cover builder. It takes an already generated cover and the shared background specified by the cover YAML, then creates one or more vivid alternatives.
+Инструмент `enhancement` не зависит от основного сборщика обложек. Он принимает уже готовую обложку и общий фон, указанный в YAML-конфигурации обложки, после чего создаёт один или несколько вариантов с более насыщенной цветопередачей.
 
-Run it from the repository root:
+Запуск из корневого каталога репозитория:
 
 ```bash
 python scripts/enhance-cover.py
 ```
 
-The default `config/enhancement.yml` reads `output/hackaday-cover-1950x700.png` and writes the two presets plus a comparison sheet to `output/enhancement/`. Example names are `hackaday-cover-1950x700-enhancement-shelf-vivid.png`, `hackaday-cover-1950x700-enhancement-shelf-vivid-plus.png`, and `hackaday-cover-1950x700-enhancement-comparison.jpg`. The source cover is not overwritten. To select a different input cover, change the `source` and `cover_config` paths in the enhancement YAML.
+Конфигурация `config/enhancement.yml` по умолчанию считывает `output/hackaday-cover-1950x700.png` и записывает два варианта обработки и сравнительное изображение в `output/enhancement/`. Примеры имён файлов: `hackaday-cover-1950x700-enhancement-shelf-vivid.png`, `hackaday-cover-1950x700-enhancement-shelf-vivid-plus.png` и `hackaday-cover-1950x700-enhancement-comparison.jpg`. Исходная обложка не перезаписывается. Чтобы выбрать другую обложку, измените пути `source` и `cover_config` в YAML-конфигурации инструмента.
 
-Available presets:
+Доступные пресеты:
 
-- `shelf-vivid` — stronger color and brightness adjustment.
-- `shelf-vivid-plus` — a more pronounced version of the same treatment.
+- `shelf-vivid` — более заметная коррекция насыщенности и яркости.
+- `shelf-vivid-plus` — более выраженный вариант той же обработки.
 
-These are deliberately optional treatments, not a new default. Inspect the comparison image before using either result.
+Эти варианты являются дополнительными режимами, а не настройками по умолчанию. Перед использованием любого из них рекомендуется изучить сравнительное изображение.
 
-The main cover YAML also contains a `modules` section with `satellite` and `enhancement` declarations, both set to `enabled: false`. These are reserved extension points for discussion only: the builder does not execute them. The enhancement command remains separate, and the legacy `satellite.py` script is not changed.
+Основная YAML-конфигурация обложки также содержит раздел `modules` с объявлениями `satellite` и `enhancement`; для обоих установлено `enabled: false`. Это только зарезервированные точки расширения для обсуждения: сборщик их не выполняет. Команда `enhancement` остаётся отдельной, а архивный скрипт `satellite.py` не изменялся.
 
-## Tests
+## Тесты
 
-Run the standard-library tests from the repository root:
+Запуск стандартных тестов Python из корневого каталога репозитория:
 
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-The suite includes:
+Набор тестов включает:
 
-- panel-boundary endpoint and midpoint calculations;
-- upper and lower background masks, preservation of the central strip, and restoration of the diagonal divider;
-- successful five-panel rendering with a check of the output dimensions and representative pixels from every panel;
-- enabling and disabling photo correction;
-- rejection of invalid `photo_processing` values;
-- missing photo and background paths;
-- YAML parsing errors and rejection of non-mapping configuration documents;
-- enhancement masks, layout validation, output dimensions, missing inputs, and protection of the original cover from modification.
+- вычисление граничных точек и середины панелей;
+- проверку верхней и нижней масок фона, сохранения центральной полосы и восстановления диагонального разделителя;
+- сборку изображения из пяти панелей с проверкой выходных размеров и характерных пикселей каждой панели;
+- включение и отключение коррекции фотографий;
+- отклонение недопустимых значений `photo_processing`;
+- проверку отсутствующих путей к фотографиям и фону;
+- обработку ошибок разбора YAML и отклонение конфигурационных документов, не являющихся отображениями;
+- проверку масок дополнительной обработки, геометрии, выходных размеров, отсутствующих входных данных и защиты исходной обложки от изменений.
 
-The integration tests create temporary synthetic images and do not modify the repository's source photographs or generated cover.
+Интеграционные тесты создают временные синтетические изображения и не изменяют исходные фотографии или сгенерированную обложку в репозитории.
 
 ## GitHub Actions
 
-`hackaday-cover.yml` runs manually from the Actions tab. It installs the project dependencies, runs the tests, builds the example cover, checks that the output is 1950×700, commits the generated PNG to `main` when it has changed, and uploads the source images and generated cover as artifacts.
+Workflow `hackaday-cover.yml` запускается вручную на вкладке Actions. Он устанавливает зависимости проекта, выполняет тесты, собирает пример обложки, проверяет размер результата 1950×700, добавляет сгенерированный PNG в ветку `main`, если файл изменился, и загружает исходные изображения и готовую обложку в качестве артефактов.
 
-The workflow has `contents: write` permission because it publishes the generated cover to the repository. It does not replace the source photographs. The workflow was run successfully on 15 December 2026 after the expanded test suite was added. All test, build, output-verification, Git publication, and artifact-upload steps passed.
+Workflow имеет разрешение `contents: write`, поскольку публикует сгенерированную обложку в репозитории. Исходные фотографии при этом не заменяются. 15 декабря 2026 года workflow был успешно запущен после расширения набора тестов. Все этапы тестирования, сборки, проверки выходного файла, публикации в Git и загрузки артефактов завершились успешно.
 
-## Preserved experiments
+## Сохранённые эксперименты
 
-The earlier `add-background.py`, `enhancement.py`, and `satellite.py` scripts remain preserved under `experiments/legacy/`. The background-replacement logic is represented in the main package. The optional enhancement module reuses the color-treatment algorithm from the legacy experiment, with paths and geometry taken from YAML rather than fixed constants. It remains separate from the main builder. `satellite.py` is still an archived experiment tied to one particular photograph and its manually drawn mask; it has not been modified or integrated.
+Прежние скрипты `add-background.py`, `enhancement.py` и `satellite.py` сохранены в `experiments/legacy/`. Логика замены фона перенесена в основной пакет. Дополнительный модуль `enhancement` повторно использует алгоритм обработки цвета из прежнего эксперимента, но получает пути и геометрию из YAML, а не из фиксированных констант. Он остаётся отдельным от основного сборщика. `satellite.py` по-прежнему является архивным экспериментом, привязанным к одной конкретной фотографии и вручную созданной маске; скрипт не изменялся и не интегрировался в сборщик.
 
-## License and attribution
+## Лицензия и указание авторства
 
-The original code, documentation, configuration files, and other original materials in this repository are licensed under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE) license.
+Исходный код, документация, конфигурационные файлы и другие оригинальные материалы этого репозитория распространяются по лицензии [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE).
 
-You are free to share and adapt these materials for any purpose, provided that appropriate credit is given and a link to the license is included.
+Эти материалы можно копировать, распространять и адаптировать для любых целей при условии указания авторства и ссылки на лицензию.
 
-This license applies only to materials for which the project has the necessary rights. Third-party photographs, images, fonts, and other materials remain subject to the rights and license terms of their respective owners and are not relicensed under CC BY 4.0 by this repository.
+Лицензия распространяется только на материалы, в отношении которых у проекта есть необходимые права. Сторонние фотографии, изображения, шрифты и другие материалы остаются под действием прав и условий лицензирования их владельцев и не переводятся под лицензию CC BY 4.0 этим репозиторием.
 
-## Planned work
+## Дальнейшая работа
 
-- Visual comparison with the original 1950×700 cover is complete; no visible discrepancies were found.
-- The expanded automated test suite passed in the manually triggered GitHub Actions workflow on 15 December 2026. The build, output verification, Git publication, and both artifact uploads also completed successfully.
-- The YAML configuration reference has been added. Prepare a small set of clearly documented, reusable example configurations without assuming that project-specific photographs are freely redistributable.
-- Review the optional enhancement presets on additional cover images before treating them as general-purpose defaults.
-- Keep `satellite.py` archived unless a separate reusable use case is identified.
+- Визуальное сравнение с исходной обложкой 1950×700 завершено; видимых различий не обнаружено.
+- Расширенный набор автоматизированных тестов успешно прошёл в workflow GitHub Actions, запущенном вручную 15 декабря 2026 года. Сборка, проверка результата, публикация в Git и загрузка обоих артефактов также завершились успешно.
+- Справочник по YAML-конфигурации добавлен. Следующий шаг — подготовить несколько понятных повторно используемых примеров конфигурации, не предполагая, что фотографии конкретных проектов можно свободно распространять.
+- Проверить дополнительные пресеты обработки на других обложках, прежде чем считать их универсальными настройками по умолчанию.
+- Оставить `satellite.py` в архиве, пока не появится отдельный сценарий его повторного использования.
 
-Contributions and ideas are welcome as the project develops.
+Предложения и участие в развитии проекта приветствуются.
