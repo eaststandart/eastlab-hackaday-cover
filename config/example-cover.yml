@@ -9,6 +9,14 @@ output:
 # Apply the built-in photo correction. Set to false to use source colors as-is.
 photo_processing: true
 
+# Reserved declarations for optional processing modules.
+# These switches document possible integrations; they are not executed by the builder.
+modules:
+  satellite:
+    enabled: false
+  enhancement:
+    enabled: false
+
 canvas:
   width: 1950
   height: 700
