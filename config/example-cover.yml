@@ -23,11 +23,17 @@ layout:
   bottom: [0, 260, 540, 820, 1100, 1400]
 
 background:
-  # The current builder creates a blurred extension of each photo.
-  # It does not use a separate background image.
-  mode: blurred_photo
-  blur_radius: 26
+  # "image" uses one shared image in the upper and lower areas.
+  # "blurred_photo" uses a blurred extension of each panel photo.
+  mode: image
+  path: _actions/hackaday-cover/assets/background/bkg.jpg
+  centering: [0.50, 0.50]
+  blur_radius: 3
   brightness: 0.72
+  color: 0.82
+  divider:
+    color: [247, 247, 244]
+    width: 8
 
 photos:
   - path: _actions/hackaday-cover/assets/source/01.jpg
