@@ -126,9 +126,10 @@ layout, so the archived scripts are references, not directly runnable commands.
 
 ## Planned work
 
-- Verify the refactored builder against the original 1950×700 cover.
-- Fix only discrepancies confirmed by that comparison and expand automated
-  tests.
+- Visual comparison with the original 1950×700 cover is complete; no visible
+  discrepancies were found.
+- Expand automated tests for panel masks, output dimensions, YAML validation,
+  and preservation of the central photo band.
 - Document custom YAML configurations and prepare redistributable examples.
 - Refactor the enhancement and satellite experiments into configurable tools
   before adding their dedicated workflows.
