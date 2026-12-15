@@ -70,11 +70,25 @@ The example configuration writes:
 output/hackaday-cover-1950x700.png
 ```
 
-To use your own materials, place the photographs and optional background in
-the repository (or update their paths in your YAML file), then edit a copy of
-`config/example-cover.yml`. The configuration defines output dimensions,
-panel geometry, photo paths and centering, background mode, and image
-adjustments.
+To create another cover, copy `config/example-cover.yml`, change the image
+paths and any composition settings you need, then pass the new file with
+`--config`. Paths are relative to the repository root.
+
+### Main settings
+
+- `output` — output file name, format, and optimization.
+- `photo_processing` — one simple switch: `true` applies the built-in photo
+  correction; `false` keeps the source photo colors without that correction.
+  The default is `true`, so older configurations continue to work.
+- `canvas` and `layout` — output size, central photo-band height, and panel
+  geometry. Layout coordinates use the reference canvas dimensions.
+- `photos` — source image paths and crop positioning. Each photo is fitted
+  to the required 16:9 panel format.
+- `background` — background mode and its image adjustments.
+
+The photo correction is intentionally kept as one built-in preset rather than
+exposing every filter parameter. This keeps ordinary cover configuration
+manageable while allowing the complete correction to be switched off.
 
 ## Background modes
 
@@ -83,10 +97,11 @@ The `background.mode` setting supports two modes:
 - `image` — uses one shared image for the upper and lower areas. The central
   strip containing the project photographs is preserved. Configure
   `path`, `centering`, `blur_radius`, `brightness`, `color`, and
-  `divider` in YAML.
-- `blurred_photo` — fills the upper and lower areas with a blurred, darkened
-  extension of each corresponding project photograph. This mode uses
-  `blur_radius` and `brightness`.
+  `divider` in YAML. In this mode, `blur_radius` and divider width are
+  measured in output pixels.
+- `blurred_photo` — fills the upper and lower areas with a blurred extension
+  of each corresponding project photograph. This mode uses `blur_radius`
+  and `brightness`; blur radius is scaled from the reference canvas.
 
 The central photo band is assembled independently of the shared background.
 The shared-image mode then fills only the upper and lower masked areas and
@@ -107,6 +122,8 @@ The suite now includes:
   restoration of the diagonal divider;
 - successful five-panel rendering with a check of the output dimensions and
   representative pixels from every panel;
+- enabling and disabling photo correction;
+- rejection of invalid `photo_processing` values;
 - missing photo and background paths;
 - YAML parsing errors and rejection of non-mapping configuration documents.
 
