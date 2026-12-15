@@ -161,4 +161,12 @@ Please read the [LICENSE](LICENSE) before copying or adapting the project's mate
 - Review the optional enhancement presets on additional cover images before treating them as general-purpose defaults.
 - Keep `satellite.py` archived unless a separate reusable use case is identified.
 
+## 🤝 Co-authorship and contributions
+
+We welcome collaboration and contributions to the project. Bug reports, suggestions for improving the tools and documentation, ideas for new features, and reusable configuration examples that may help other users are all welcome.
+
+You can describe an issue or proposal in [Issues](https://github.com/eaststandart/techlab-hackaday-cover/issues), or suggest a change through a [Pull Request](https://github.com/eaststandart/techlab-hackaday-cover/pulls).
+
+If you use the project tools to create your own covers and find ways to make the workflow more convenient or reliable, we would be glad to hear about your experience.
+
 Contributions and ideas are welcome as the project develops.
