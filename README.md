@@ -1,4 +1,4 @@
-# TechLab Hackaday
+# TechLab Hackaday Cover
 
 Open-source tools for preparing cover images for Hackaday projects.
 
