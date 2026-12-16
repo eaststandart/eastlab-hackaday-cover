@@ -26,28 +26,28 @@
 
 <pre>
 [techlab-hackaday-cover]
-├── 📂 <a href=".github/workflows/">.github/workflows/</a>                           # # Сценарии автоматизации GitHub Actions
+├── 📂 <a href=".github/workflows/">.github/workflows/</a>                           # Сценарии автоматизации GitHub Actions
 ├── 📂 <a href="assets/">assets/</a>
-│   ├── 📂 <a href="assets/source/">source/</a>                                  # # Исходные фотографии для сборки обложки
-│   │   └── 📂 <a href="assets/source/main/">main/</a>                                # # Сохранённый набор фотографий
-│   ├── 📂 <a href="assets/background/">background/</a>                              # # Фоновые изображения
-│   └── 📂 <a href="assets/reference/">reference/</a>                               # # Референсы, рабочие материалы и исходники изображений
-├── 📂 <a href="config/">config/</a>                                      # # Основные YAML-конфигурации
-├── 📂 <a href="docs/">docs/</a>                                        # # Документация и локальная установка
-│   ├── 📄 <a href="docs/configuration.md">configuration.md</a>                         # # Справочник YAML-конфигурации (RU)
-│   ├── 📄 <a href="docs/configuration.en.md">configuration.en.md</a>                      # # Справочник YAML-конфигурации (EN)
-│   ├── 📄 <a href="docs/local-build.md">local-build.md</a>                           # # Локальная установка и сборка (RU)
-│   ├── 📄 <a href="docs/local-build.en.md">local-build.en.md</a>                        # # Локальная установка и сборка (EN)
-│   └── 📄 <a href="docs/requirements.txt">requirements.txt</a>                         # # Зависимости Python
-├── 📂 <a href="examples/configs/">examples/configs/</a>                            # # Примеры YAML-конфигураций
-├── 📂 <a href="experiments/legacy/">experiments/legacy/</a>                          # # Архивные экспериментальные скрипты
-├── 📂 <a href="output/">output/</a>                                      # # Результаты сборки и обработки
-├── 📂 <a href="scripts/">scripts/</a>                                     # # Скрипты запуска сборки и обработки
-├── 📂 <a href="src/hackaday_cover/">src/hackaday_cover/</a>                          # # Исходный код Python-пакета
-├── 📂 <a href="tests/">tests/</a>                                       # # Автоматизированные тесты
-├── 📄 <a href="README.md">README.md</a>                                    # # Основная документация на русском языке
-├── 📄 <a href="README.en.md">README.en.md</a>                                 # # Документация на английском языке
-├── 📄 <a href="LICENSE">LICENSE</a>                                      # # Лицензия проекта
+│   ├── 📂 <a href="assets/source/">source/</a>                                  # Исходные фотографии для сборки обложки
+│   │   └── 📂 <a href="assets/source/main/">main/</a>                                # Сохранённый набор фотографий
+│   ├── 📂 <a href="assets/background/">background/</a>                              # Фоновые изображения
+│   └── 📂 <a href="assets/reference/">reference/</a>                               # Референсы, рабочие материалы и исходники изображений
+├── 📂 <a href="config/">config/</a>                                      # Основные YAML-конфигурации
+├── 📂 <a href="docs/">docs/</a>                                        # Документация и локальная установка
+│   ├── 📄 <a href="docs/configuration.md">configuration.md</a>                         # Справочник YAML-конфигурации (RU)
+│   ├── 📄 <a href="docs/configuration.en.md">configuration.en.md</a>                      # Справочник YAML-конфигурации (EN)
+│   ├── 📄 <a href="docs/local-build.md">local-build.md</a>                           # Локальная установка и сборка (RU)
+│   ├── 📄 <a href="docs/local-build.en.md">local-build.en.md</a>                        # Локальная установка и сборка (EN)
+│   └── 📄 <a href="docs/requirements.txt">requirements.txt</a>                         # Зависимости Python
+├── 📂 <a href="examples/configs/">examples/configs/</a>                            # Примеры YAML-конфигураций
+├── 📂 <a href="experiments/legacy/">experiments/legacy/</a>                          # Архивные экспериментальные скрипты
+├── 📂 <a href="output/">output/</a>                                      # Результаты сборки и обработки
+├── 📂 <a href="scripts/">scripts/</a>                                     # Скрипты запуска сборки и обработки
+├── 📂 <a href="src/hackaday_cover/">src/hackaday_cover/</a>                          # Исходный код Python-пакета
+├── 📂 <a href="tests/">tests/</a>                                       # Автоматизированные тесты
+├── 📄 <a href="README.md">README.md</a>                                    # Основная документация на русском языке
+├── 📄 <a href="README.en.md">README.en.md</a>                                 # Документация на английском языке
+├── 📄 <a href="LICENSE">LICENSE</a>                                      # Лицензия проекта
 </pre>
 
 #### Назначение директорий
