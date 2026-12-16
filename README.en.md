@@ -14,6 +14,8 @@
 
 The project grew out of a practical need: creating clear, consistent project covers from photographs of real devices. Its goal is to make this process reproducible and accessible to other Hackaday authors.
 
+While looking for a suitable way to prepare covers, I found a Photoshop template published by [Daniel Frausto](https://hackaday.io/hacker/103071-daniel-frausto) on Hackaday.io. It can be used to create covers, but requires photographs to be placed and positioned manually in the PSD file. I decided to automate this process to make cover creation simpler and reproducible.
+
 ### Project status
 
 **The main cover builder is implemented and tested.** It is a reusable Python package that creates a cover from five photographs using a YAML configuration. The repository contains the five source photographs used by the example configuration, the shared background image `assets/background/bkg.jpg`, and an additional set of photographs preserved in `assets/source/main/`.
