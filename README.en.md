@@ -14,7 +14,7 @@
 
 The project grew out of a practical need: creating clear, consistent project covers from photographs of real devices. Its goal is to make this process reproducible and accessible to other Hackaday authors.
 
-While looking for a suitable way to prepare covers, I found a Photoshop template published by [Daniel Frausto](https://hackaday.io/hacker/103071-daniel-frausto) on Hackaday.io. It can be used to create covers, but requires photographs to be placed and positioned manually in the PSD file. I decided to automate this process to make cover creation simpler and reproducible.
+While looking for a suitable way to prepare covers, I found a [Photoshop template](https://hackaday.io/project/9865-hackadayio-cover-photo-template) published by [Daniel Frausto](https://hackaday.io/hacker/103071-daniel-frausto) on Hackaday.io. It can be used to create covers, but requires photographs to be placed and positioned manually in the PSD file. I decided to automate this process to make cover creation simpler and reproducible.
 
 ### Project status
 
