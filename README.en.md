@@ -26,28 +26,28 @@ A separate demonstration tool shows how additional processing can be applied to 
 
 <pre>
 [techlab-hackaday-cover]
-├── 📂 <a href=".github/workflows/">.github/workflows/</a>    # GitHub Actions workflows
+├── 📂 <a href=".github/workflows/">.github/workflows/</a>              # GitHub Actions workflows
 ├── 📂 <a href="assets/">assets/</a>
-│   ├── 📂 <a href="assets/source/">source/</a>           # Source photographs used to build the cover
-│   │   └── 📂 <a href="assets/source/main/">main/</a>       # Preserved set of photographs
-│   ├── 📂 <a href="assets/background/">background/</a>       # Background images
-│   └── 📂 <a href="assets/reference/">reference/</a>        # References, working materials, and image sources
-├── 📂 <a href="config/">config/</a>               # Main YAML configurations
-├── 📂 <a href="docs/">docs/</a>                 # Documentation and local setup
-│   ├── 📄 <a href="docs/configuration.md">configuration.md</a>  # YAML configuration reference (RU)
-│   ├── 📄 <a href="docs/configuration.en.md">configuration.en.md</a> # YAML configuration reference (EN)
-│   ├── 📄 <a href="docs/local-build.md">local-build.md</a>     # Local setup and build guide (RU)
-│   ├── 📄 <a href="docs/local-build.en.md">local-build.en.md</a> # Local setup and build guide (EN)
-│   └── 📄 <a href="docs/requirements.txt">requirements.txt</a>  # Python dependencies
-├── 📂 <a href="examples/configs/">examples/configs/</a>     # Example YAML configurations
-├── 📂 <a href="experiments/legacy/">experiments/legacy/</a>   # Archived experimental scripts
-├── 📂 <a href="output/">output/</a>               # Build and processing results
-├── 📂 <a href="scripts/">scripts/</a>              # Build and processing entry-point scripts
-├── 📂 <a href="src/hackaday_cover/">src/hackaday_cover/</a>   # Python package source code
-├── 📂 <a href="tests/">tests/</a>                # Automated tests
-├── 📄 <a href="README.md">README.md</a>             # Main documentation in Russian
-├── 📄 <a href="README.en.md">README.en.md</a>          # Documentation in English
-├── 📄 <a href="LICENSE">LICENSE</a>               # Project license
+│   ├── 📂 <a href="assets/source/">source/</a>                     # Source photographs used to build the cover
+│   │   └── 📂 <a href="assets/source/main/">main/</a>                   # Preserved set of photographs
+│   ├── 📂 <a href="assets/background/">background/</a>                 # Background images
+│   └── 📂 <a href="assets/reference/">reference/</a>                  # References, working materials, and image sources
+├── 📂 <a href="config/">config/</a>                         # Main YAML configurations
+├── 📂 <a href="docs/">docs/</a>                           # Documentation and local setup
+│   ├── 📄 <a href="docs/configuration.md">configuration.md</a>            # YAML configuration reference (RU)
+│   ├── 📄 <a href="docs/configuration.en.md">configuration.en.md</a>         # YAML configuration reference (EN)
+│   ├── 📄 <a href="docs/local-build.md">local-build.md</a>              # Local setup and build guide (RU)
+│   ├── 📄 <a href="docs/local-build.en.md">local-build.en.md</a>           # Local setup and build guide (EN)
+│   └── 📄 <a href="docs/requirements.txt">requirements.txt</a>            # Python dependencies
+├── 📂 <a href="examples/configs/">examples/configs/</a>               # Example YAML configurations
+├── 📂 <a href="experiments/legacy/">experiments/legacy/</a>             # Archived experimental scripts
+├── 📂 <a href="output/">output/</a>                         # Build and processing results
+├── 📂 <a href="scripts/">scripts/</a>                        # Build and processing entry-point scripts
+├── 📂 <a href="src/hackaday_cover/">src/hackaday_cover/</a>             # Python package source code
+├── 📂 <a href="tests/">tests/</a>                          # Automated tests
+├── 📄 <a href="README.md">README.md</a>                       # Main documentation in Russian
+├── 📄 <a href="README.en.md">README.en.md</a>                    # Documentation in English
+├── 📄 <a href="LICENSE">LICENSE</a>                         # Project license
 </pre>
 
 #### Directory purposes
