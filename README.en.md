@@ -14,7 +14,7 @@
 
 The tool grew out of a practical need: creating clear, consistent project covers and profile backgrounds on Hackaday from photographs of real devices. A collage can do more than bring several photographs together: it can also show the sequence of stages involved in creating a project, from individual steps to the finished device. The tool aims to make the creation of these images reproducible and accessible to other Hackaday authors.
 
-While looking for a suitable way to prepare covers, I found a [Photoshop template](https://hackaday.io/project/9865-hackadayio-cover-photo-template) published by [Daniel Frausto](https://hackaday.io/hacker/103071-daniel-frausto) on Hackaday.io. It can be used to create covers, but requires photographs to be placed and positioned manually in the PSD file. I decided to automate this process to make cover creation simpler and reproducible.
+While looking for a suitable way to prepare covers, I found a [Photoshop template](https://hackaday.io/project/9865-hackadayio-cover-photo-template) published by [Daniel Frausto](https://hackaday.io/hacker/103071-daniel-frausto) on [Hackaday.io](https://hackaday.io/). It can be used to create covers, but requires photographs to be placed and positioned manually in the PSD file. I decided to automate this process to make cover creation simpler and reproducible.
 
 ### Project status
 
