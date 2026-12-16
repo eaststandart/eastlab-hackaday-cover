@@ -47,7 +47,7 @@ A separate demonstration tool shows how additional processing can be applied to 
 ├── 📂 <a href="tests/">tests/</a>                          # Automated tests
 ├── 📄 <a href="README.md">README.md</a>                       # Документация (RU)
 ├── 📄 <a href="README.en.md">README.en.md</a>                    # Документация (EN)
-├── 📄 <a href="LICENSE">LICENSE</a>                         # Project license
+└── 📄 <a href="LICENSE">LICENSE</a>                         # Project license
 </pre>
 
 #### Directory purposes
