@@ -1,51 +1,51 @@
-# YAML configuration
+# Конфигурация YAML
 
-For dependency installation, local execution, and test commands, see the [local build guide](local-build.md).
+Установка зависимостей, запуск проекта локально и команды тестирования описаны в [руководстве по локальной сборке](local-build.md).
 
-The cover builder reads one YAML mapping. The current reference configuration is [`config/example-cover.yml`](../config/example-cover.yml).
+Сборщик обложки читает один YAML-словарь. Актуальный пример конфигурации находится в файле [`config/example-cover.yml`](../config/example-cover.yml).
 
-Copy that file when creating another cover. Keep the top-level sections and replace the image paths, output path, and composition values as needed. All image and output paths inside the YAML file are resolved relative to the repository root, not relative to the YAML file.
+Скопируйте этот файл при создании другой обложки. Сохраните структуру разделов верхнего уровня и при необходимости замените пути к изображениям, путь выходного файла и значения параметров композиции. Все пути к изображениям и выходным файлам внутри YAML-файла разрешаются относительно корня репозитория, а не относительно расположения самого YAML-файла.
 
-## Run with a configuration
+## Запуск с конфигурацией
 
-From the repository root:
+Из корня репозитория выполните:
 
 ```bash
 python scripts/build-cover.py
 ```
 
-The command above uses `config/example-cover.yml`. To select another file:
+Приведённая выше команда использует `config/example-cover.yml`. Чтобы выбрать другой файл:
 
 ```bash
 python scripts/build-cover.py --config config/my-cover.yml
 ```
 
-The path passed to `--config` is resolved from the current working directory.
+Путь, переданный параметру `--config`, разрешается относительно текущего рабочего каталога.
 
-## Configuration sections
+## Разделы конфигурации
 
 ### `output`
 
-Controls the generated file.
+Управляет создаваемым файлом.
 
-| Key | Meaning |
+| Ключ | Назначение |
 | --- | --- |
-| `path` | Destination path, relative to the repository root. |
-| `format` | Image format passed to Pillow, for example `PNG`. |
-| `optimize` | Enables the format's optimization option when saving. |
+| `path` | Путь к выходному файлу относительно корня репозитория. |
+| `format` | Формат изображения, передаваемый Pillow, например `PNG`. |
+| `optimize` | Включает параметр оптимизации формата при сохранении. |
 
 ### `photo_processing`
 
-A single switch for the built-in photo correction:
+Один переключатель встроенной коррекции фотографий:
 
-- `true` — apply the builder's fixed correction preset.
-- `false` — keep the fitted source-photo colors without that correction.
+- `true` — применить фиксированный набор коррекции, предусмотренный сборщиком.
+- `false` — сохранить цвета исходных фотографий после подгонки без этой коррекции.
 
-If omitted, the value defaults to `true`. The individual correction filters are deliberately not exposed as YAML options.
+Если параметр не указан, по умолчанию используется значение `true`. Отдельные фильтры коррекции намеренно не вынесены в параметры YAML.
 
 ### `modules`
 
-The example YAML contains reserved declarations for optional modules:
+В примере YAML содержатся зарезервированные объявления дополнительных модулей:
 
 ```yaml
 modules:
@@ -55,105 +55,105 @@ modules:
     enabled: false
 ```
 
-These entries are declarative examples only. The current builder does not load or execute them, even if a value is changed to `true`. `satellite` remains an untouched photograph-specific legacy experiment. `enhancement` is a separate demonstration tool for post-processing an already generated cover, with its own `config/enhancement.yml`; it is not part of the main build pipeline. No module execution interface is currently planned.
+Эти записи приведены только как декларативные примеры. Текущий сборщик не загружает и не запускает их, даже если изменить значение на `true`. `satellite` остаётся нетронутым устаревшим экспериментом, связанным с конкретной фотографией. `enhancement` — отдельный демонстрационный инструмент для дополнительной обработки уже созданной обложки, использующий собственный файл `config/enhancement.yml`; он не входит в основной процесс сборки. Интерфейс для запуска модулей в настоящее время не планируется.
 
 ### `canvas`
 
-Defines output dimensions and the central photo band.
+Задаёт размеры выходного изображения и центральной полосы с фотографиями.
 
-| Key | Meaning |
+| Ключ | Назначение |
 | --- | --- |
-| `width`, `height` | Final image dimensions in pixels. |
-| `reference_width`, `reference_height` | Coordinate system used by the layout. |
-| `photo_band_height` | Height of the central photo band in reference-canvas units. |
-| `divider.color` | RGB color of the diagonal separators. |
-| `divider.width` | Separator width, scaled from the reference width. |
+| `width`, `height` | Итоговые размеры изображения в пикселях. |
+| `reference_width`, `reference_height` | Система координат, используемая при размещении элементов. |
+| `photo_band_height` | Высота центральной полосы с фотографиями в единицах эталонного холста. |
+| `divider.color` | Цвет диагональных разделителей в формате RGB. |
+| `divider.width` | Ширина разделителей, масштабируемая относительно эталонной ширины. |
 
-The builder scales horizontal and vertical geometry independently from the reference dimensions to the output dimensions.
+Сборщик независимо масштабирует горизонтальную и вертикальную геометрию с учётом размеров эталонного и выходного изображений.
 
 ### `layout`
 
-Defines the slanted boundaries of the photo panels on the reference canvas.
+Задаёт наклонные границы фотопанелей на эталонном холсте.
 
-- `top` contains the x-coordinates of panel boundaries along the top edge.
-- `bottom` contains the corresponding x-coordinates along the bottom edge.
+- `top` содержит координаты x границ панелей вдоль верхнего края.
+- `bottom` содержит соответствующие координаты x вдоль нижнего края.
 
-Both arrays must have the same number of entries. The number of photographs must be exactly one less than the number of boundary coordinates. For example, six boundary coordinates define five panels.
+Оба массива должны содержать одинаковое количество элементов. Количество фотографий должно быть ровно на единицу меньше количества координат границ. Например, шесть координат границ задают пять панелей.
 
-Change these coordinates only when changing the panel geometry. They are not pixel coordinates on the final output unless the reference and output canvas sizes are identical.
+Меняйте эти координаты только при изменении геометрии панелей. Если размеры эталонного и выходного холстов не совпадают, эти координаты не являются пиксельными координатами итогового изображения.
 
 ### `photos`
 
-An ordered list of source photographs. Each entry contains:
+Упорядоченный список исходных фотографий. Каждая запись содержит:
 
-| Key | Meaning |
+| Ключ | Назначение |
 | --- | --- |
-| `path` | Source image path, relative to the repository root. |
-| `centering` | Horizontal and vertical focal position used when fitting/cropping the image. |
+| `path` | Путь к исходному изображению относительно корня репозитория. |
+| `centering` | Горизонтальное и вертикальное положение фокусной точки, используемое при подгонке и кадрировании изображения. |
 
-Each source image is orientation-corrected and converted to RGB. It is fitted to the panel's 16:9 image area (1280×720 working format) before being placed in the composition. The list order determines the left-to-right panel order.
+Для каждого исходного изображения корректируется ориентация и выполняется преобразование в RGB. Затем изображение подгоняется под область панели с соотношением сторон 16:9 (рабочий формат 1280×720) и помещается в композицию. Порядок элементов списка определяет расположение панелей слева направо.
 
 ### `background`
 
-Selects how the areas above and below the central photo band are filled.
+Определяет способ заполнения областей над центральной полосой с фотографиями и под ней.
 
 #### `mode: image`
 
-Uses one shared background image for both areas.
+Использует одно общее фоновое изображение для обеих областей.
 
-| Key | Meaning |
+| Ключ | Назначение |
 | --- | --- |
-| `path` | Background image path, relative to the repository root. |
-| `centering` | Focal position used when fitting the image to the output canvas. |
-| `blur_radius` | Gaussian blur radius in output pixels. |
-| `brightness` | Brightness multiplier; `1.0` leaves brightness unchanged. |
-| `color` | Color/saturation multiplier; `1.0` leaves saturation unchanged. |
-| `divider.color` | RGB color of the diagonal separators redrawn over the background. |
-| `divider.width` | Width of those separators in output pixels. |
+| `path` | Путь к фоновому изображению относительно корня репозитория. |
+| `centering` | Положение фокусной точки при подгонке изображения под выходной холст. |
+| `blur_radius` | Радиус размытия по Гауссу в пикселях выходного изображения. |
+| `brightness` | Множитель яркости; значение `1.0` сохраняет исходную яркость. |
+| `color` | Множитель цвета/насыщенности; значение `1.0` сохраняет исходную насыщенность. |
+| `divider.color` | Цвет диагональных разделителей в формате RGB, которые повторно рисуются поверх фона. |
+| `divider.width` | Ширина этих разделителей в пикселях выходного изображения. |
 
-Only the upper and lower masked areas are replaced. The central photo band is preserved.
+Заменяются только верхняя и нижняя области, ограниченные масками. Центральная полоса с фотографиями сохраняется.
 
 #### `mode: blurred_photo`
 
-Uses a blurred extension of each corresponding project photograph instead of a shared background image.
+Вместо общего фонового изображения использует размытие, продолжающее каждую соответствующую фотографию проекта.
 
-| Key | Meaning |
+| Ключ | Назначение |
 | --- | --- |
-| `blur_radius` | Blur radius in reference-canvas units; scaled to output height. |
-| `brightness` | Brightness multiplier for the blurred extension. |
+| `blur_radius` | Радиус размытия в единицах эталонного холста; масштабируется относительно высоты выходного изображения. |
+| `brightness` | Множитель яркости размытого продолжения фотографии. |
 
-In this mode, the separators are drawn using `canvas.divider`. The `background.path`, `background.color`, and `background.divider` settings are not used.
+В этом режиме разделители рисуются с использованием `canvas.divider`. Параметры `background.path`, `background.color` и `background.divider` не используются.
 
-If `background.mode` is omitted, the builder defaults to `blurred_photo`.
+Если `background.mode` не указан, сборщик по умолчанию использует `blurred_photo`.
 
-## Demonstration of additional color treatment
+## Демонстрация дополнительной обработки цвета
 
-The separate enhancement command uses `config/enhancement.yml`:
+Для отдельной команды дополнительной обработки используется файл `config/enhancement.yml`:
 
 ```bash
 python scripts/enhance-cover.py
 ```
 
-| Key | Meaning |
+| Ключ | Назначение |
 | --- | --- |
-| `cover_config` | Path to the cover YAML whose canvas, layout, and shared background are reused. |
-| `source` | Existing generated cover to process. |
-| `output_dir` | Directory for generated variants and the comparison sheet. |
-| `variants` | Non-empty list containing `shelf-vivid`, `shelf-vivid-plus`, or both. |
+| `cover_config` | Путь к YAML-конфигурации обложки, параметры холста, компоновки и общего фона которой используются повторно. |
+| `source` | Уже созданная обложка, которую нужно обработать. |
+| `output_dir` | Каталог для сохранения вариантов и сравнительного изображения. |
+| `variants` | Непустой список, содержащий `shelf-vivid`, `shelf-vivid-plus` или оба варианта. |
 
-All paths in this file are relative to the repository root. The source cover must match the dimensions in the selected cover configuration, and that cover configuration must use `background.mode: image`. The enhancement command never writes over the source cover. It creates a PNG for each selected preset using the pattern `hackaday-cover-WIDTHxHEIGHT-enhancement-PRESET.png`, plus a JPEG comparison sheet named `hackaday-cover-WIDTHxHEIGHT-enhancement-comparison.jpg`.
+Все пути в этом файле задаются относительно корня репозитория. Размеры исходной обложки должны соответствовать размерам, указанным в выбранной конфигурации обложки, а в этой конфигурации должен быть установлен режим `background.mode: image`. Команда дополнительной обработки никогда не перезаписывает исходную обложку. Она создаёт PNG-файл для каждого выбранного пресета по шаблону `hackaday-cover-WIDTHxHEIGHT-enhancement-PRESET.png`, а также сравнительное изображение JPEG с именем `hackaday-cover-WIDTHxHEIGHT-enhancement-comparison.jpg`.
 
-The presets are fixed demonstrations of possible color treatments, not recommended defaults or a general-purpose color editor. The enhancement command is separate from the standard cover-building workflow and is not required for publication.
+Пресеты представляют собой фиксированные демонстрационные варианты обработки цвета, а не рекомендуемые настройки по умолчанию или универсальный редактор цвета. Команда дополнительной обработки отделена от стандартного процесса создания обложки и не требуется для публикации.
 
-## Practical editing sequence
+## Последовательность практического редактирования
 
-1. Copy `config/example-cover.yml` to a new YAML file.
-2. Put the source photographs in `assets/source/` and, for `mode: image`, the background in `assets/background/`.
-3. Update the paths in `photos` and `background.path`.
-4. Adjust each photo's `centering` to choose the crop focus.
-5. Keep `layout` unchanged for the established five-panel composition, or change both boundary arrays together when a different panel geometry is intended.
-6. Set the output path and run the builder with `--config`.
-7. Inspect the resulting image before replacing any published cover.
-8. If an additional color treatment is useful, update `config/enhancement.yml` and run the separate enhancement command.
+1. Скопируйте `config/example-cover.yml` в новый YAML-файл.
+2. Поместите исходные фотографии в `assets/source/`, а при использовании `mode: image` — фоновое изображение в `assets/background/`.
+3. Обновите пути в разделах `photos` и `background.path`.
+4. Настройте `centering` для каждой фотографии, чтобы выбрать фокус кадрирования.
+5. Оставьте `layout` без изменений для принятой композиции из пяти панелей или измените оба массива границ одновременно, если нужна другая геометрия панелей.
+6. Задайте путь выходного файла и запустите сборщик с параметром `--config`.
+7. Проверьте полученное изображение, прежде чем заменять опубликованную обложку.
+8. Если требуется дополнительная обработка цвета, измените `config/enhancement.yml` и запустите отдельную команду дополнительной обработки.
 
-The repository's example configuration and its source images are intended as a working reference for the current five-panel composition. Check the rights to any photographs and background image before redistributing them or using them in another publication.
+Пример конфигурации репозитория и исходные изображения предназначены для использования в качестве рабочего образца текущей композиции из пяти панелей. Перед распространением фотографий и фонового изображения или их использованием в другой публикации проверьте права на эти материалы.
