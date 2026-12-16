@@ -10,7 +10,7 @@
     <i>Open-source tools for preparing cover images for Hackaday projects.</i>
 </p>
 
-[Документация (RU)](README.md) | [Документация (EN)](README.en.md)
+[Русский](README.md) | [English](README.en.md)
 
 The project grew out of a practical need: creating clear, consistent project covers from photographs of real devices. Its goal is to make this process reproducible and accessible to other Hackaday authors.
 
@@ -45,8 +45,8 @@ A separate demonstration tool shows how additional processing can be applied to 
 ├── 📂 <a href="scripts/">scripts/</a>                        # Build and processing entry-point scripts
 ├── 📂 <a href="src/hackaday_cover/">src/hackaday_cover/</a>             # Python package source code
 ├── 📂 <a href="tests/">tests/</a>                          # Automated tests
-├── 📄 <a href="README.md">README.md</a>                       # Main documentation in Russian
-├── 📄 <a href="README.en.md">README.en.md</a>                    # Documentation in English
+├── 📄 <a href="README.md">README.md</a>                       # Документация (RU)
+├── 📄 <a href="README.en.md">README.en.md</a>                    # Документация (EN)
 ├── 📄 <a href="LICENSE">LICENSE</a>                         # Project license
 </pre>
 
