@@ -61,4 +61,4 @@ However, this guide has not been executed end to end in a separate clean environ
 
 ## Additional processing
 
-The enhancement tool is a separate demonstration and is not part of the standard build. It is not required to create a cover. See the [YAML configuration reference](configuration.md) for its description.
+The enhancement tool is a separate demonstration and is not part of the standard build. It is not required to create a cover. See the [YAML configuration reference](configuration.en.md) for its description.
