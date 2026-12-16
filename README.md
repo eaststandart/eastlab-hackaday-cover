@@ -47,7 +47,7 @@
 ├── 📂 <a href="tests/">tests/</a>                          # Автоматизированные тесты
 ├── 📄 <a href="README.md">README.md</a>                       # Документация (RU)
 ├── 📄 <a href="README.en.md">README.en.md</a>                    # Документация (EN)
-├── 📄 <a href="LICENSE">LICENSE</a>                         # Лицензия проекта
+└── 📄 <a href="LICENSE">LICENSE</a>                         # Лицензия проекта
 </pre>
 
 #### Назначение директорий
