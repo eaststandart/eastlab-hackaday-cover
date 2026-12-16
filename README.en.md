@@ -1,8 +1,6 @@
-[![GitHub Pages Status](https://img.shields.io/badge/Сайт-работает-success.svg?style=flat-square)](https://eaststandart.github.io/)
-[![Hackaday](https://img.shields.io/badge/Hackaday-профиль-orange?style=flat-square)](https://hackaday.io/eaststandart)
-[![Лицензия проекта](https://img.shields.io/github/license/eaststandart/techlab-hackaday-cover?label=Лицензия&style=flat-square&color=teal)](LICENSE)
-
----
+[![GitHub Pages Status](https://img.shields.io/badge/Website-online-success.svg?style=flat-square)](https://eaststandart.github.io/)
+[![Hackaday](https://img.shields.io/badge/Hackaday-profile-orange?style=flat-square)](https://hackaday.io/eaststandart)
+[![Project License](https://img.shields.io/github/license/eaststandart/techlab-hackaday-cover?label=License&style=flat-square&color=teal)](LICENSE)
 
 <h1 align="center">
     TechLab Hackaday Cover
@@ -14,28 +12,30 @@
 
 [Русский](README.md) | [English](README.en.md)
 
-The project grew out of a practical need: preparing clear, consistent project covers from photographs of real hardware. The goal is to make the workflow repeatable and accessible to other Hackaday authors.
+The project grew out of a practical need: creating clear, consistent project covers from photographs of real devices. Its goal is to make this process reproducible and accessible to other Hackaday authors.
 
 ### Project status
 
-**Early development.** The five-photo cover builder has been separated into a reusable Python package and uses a YAML configuration. The repository currently contains the five source photographs used by the example configuration and the shared background image `assets/background/bkg.jpg`.
+**The main cover builder is implemented and tested.** It is a reusable Python package that creates a cover from five photographs using a YAML configuration. The repository contains the five source photographs used by the example configuration, the shared background image `assets/background/bkg.jpg`, and an additional set of photographs preserved in `assets/source/main/`.
 
-The generated 1950×700 image was visually compared with the previous finished cover. The five photo panels, crops, central band, background, and diagonal separators show no visible discrepancies. This was a visual review, not a pixel-by-pixel image-diff or SSIM measurement.
+The generated 1950×700 image was visually compared with the previous finished cover. No visible differences were found in the five photo panels, cropping, central band, background, or diagonal separators. This was a visual review, not a pixel-by-pixel image comparison or an SSIM measurement.
 
-A separate demonstration tool shows the possibility of applying additional processing to an already generated cover. It is not part of the standard build process and never overwrites the source image. The project is not yet a general-purpose editor; the example configuration documents one established diagonal-panel layout.
+A separate demonstration tool shows how additional processing can be applied to an already generated cover. It is not part of the standard build process and does not overwrite the source image. The project is not a general-purpose editor: the example configuration describes one implemented layout with diagonal panels.
 
-### Repository structure
+### 📂 Repository structure
 
 <pre>
 [techlab-hackaday-cover]
 ├── 📂 <a href=".github/workflows/">.github/workflows/</a>    # GitHub Actions workflows
 ├── 📂 <a href="assets/">assets/</a>
-│   ├── 📂 <a href="assets/source/">source/</a>           # Source photographs used to build covers
+│   ├── 📂 <a href="assets/source/">source/</a>           # Source photographs used to build the cover
+│   │   └── 📂 <a href="assets/source/main/">main/</a>       # Preserved set of photographs
 │   ├── 📂 <a href="assets/background/">background/</a>       # Background images
 │   └── 📂 <a href="assets/reference/">reference/</a>        # References, working materials, and image sources
 ├── 📂 <a href="config/">config/</a>               # Main YAML configurations
 ├── 📂 <a href="docs/">docs/</a>                 # Documentation and local setup
-│   ├── 📄 <a href="docs/configuration.md">configuration.md</a>  # YAML configuration reference
+│   ├── 📄 <a href="docs/configuration.md">configuration.md</a>  # YAML configuration reference (RU)
+│   ├── 📄 <a href="docs/configuration.en.md">configuration.en.md</a> # YAML configuration reference (EN)
 │   ├── 📄 <a href="docs/local-build.md">local-build.md</a>     # Local setup and build guide (RU)
 │   ├── 📄 <a href="docs/local-build.en.md">local-build.en.md</a> # Local setup and build guide (EN)
 │   └── 📄 <a href="docs/requirements.txt">requirements.txt</a>  # Python dependencies
@@ -52,47 +52,49 @@ A separate demonstration tool shows the possibility of applying additional proce
 
 #### Directory purposes
 
-* **`.github/workflows/`** — GitHub Actions workflows. `hackaday-cover.yml` installs dependencies, runs tests, builds the cover, verifies the output, and publishes the generated image to the repository when it has changed.
-* **`assets/source/`** — Source photographs used as panels when building a cover.
+* **`.github/workflows/`** — GitHub Actions workflows. The `hackaday-cover.yml` workflow installs dependencies, runs tests, builds the cover, verifies the result, and publishes the generated image to the repository when it has changed.
+* **`assets/source/`** — Source photographs used as panels when building a cover. The current example configuration uses the five files directly in this directory; the preserved photograph set is stored in `assets/source/main/`.
 * **`assets/background/`** — Background images referenced by cover configurations.
 * **`assets/reference/`** — Visual references, working materials, and intermediate images. These are not inputs to the standard build unless explicitly referenced in a configuration.
-* **`config/`** — Main YAML configurations: the cover-build example and a separate configuration for the demonstration enhancement tool.
-* **`docs/`** — YAML configuration reference, local setup guide, and Python dependency list.
+* **`config/`** — Main YAML configurations: the cover-build example and a separate configuration for the additional-processing demonstration tool.
+* **`docs/`** — YAML configuration references in Russian and English, local setup guides, and the Python dependency list.
 * **`examples/configs/`** — Reusable YAML configuration examples. Image paths are placeholders and must be replaced with paths to the user's own files.
 * **`experiments/legacy/`** — Preserved scripts from individual experiments. They are not part of the standard build process.
 * **`output/`** — Destination for generated covers and additional-processing results.
-* **`scripts/`** — Executable entry points for building a cover and running the separate enhancement tool.
+* **`scripts/`** — Executable entry points for the main cover builder and the separate additional-processing tool.
 * **`src/hackaday_cover/`** — Python package source code for background preparation, photo layout, image building, and additional processing.
 * **`tests/`** — Automated tests covering layout geometry, cover generation, and additional-processing functions.
+
 ### Running the project
 
-The primary workflow is **Hackaday Cover — Build**, launched manually from the GitHub Actions tab. It installs dependencies, runs tests, builds the cover, and publishes the generated PNG to the repository. No local setup is required.
+The primary workflow is **Hackaday Cover — Build**, launched manually from the GitHub Actions tab. It installs dependencies, runs tests, builds the cover, and publishes the generated PNG to the repository. No local setup is required for this workflow.
 
 To build covers on your own computer, follow the [local setup and build guide](docs/local-build.en.md).
+
 #### Main settings
 
-- `output` — output file name, format, and optimization.
-- `photo_processing` — one simple switch: `true` applies the built-in photo correction; `false` keeps the source photo colors without that correction. The default is `true`, so older configurations continue to work.
-- `canvas` and `layout` — output size, central photo-band height, and panel geometry. Layout coordinates use the reference canvas dimensions.
-- `photos` — source image paths and crop positioning. Each photo is fitted to the required 16:9 panel format.
-- `background` — background mode and its image adjustments.
+- `output` — output file name, format, and optimization settings.
+- `photo_processing` — a simple switch: `true` enables the built-in photo correction, while `false` preserves the source colors without that correction. The default is `true`, so existing configurations continue to work.
+- `canvas` and `layout` — output image size, central photo-band height, and panel geometry. Layout coordinates are defined relative to the reference canvas.
+- `photos` — source image paths and crop positioning. Each photo is fitted to the 16:9 panel format.
+- `background` — background mode and image settings.
 
-See the [YAML configuration reference](docs/configuration.md) for the available keys, their behavior, units, and examples.
+The [YAML configuration reference](docs/configuration.en.md) lists all available keys, their purposes, units, and examples.
 
-The photo correction is intentionally kept as one built-in preset rather than exposing every filter parameter. This keeps ordinary cover configuration manageable while allowing the complete correction to be switched off.
+Photo correction is intentionally implemented as one built-in preset rather than exposing individual filter parameters. This keeps ordinary cover configuration manageable while allowing the correction to be switched off completely.
 
 ### Background modes
 
 The `background.mode` setting supports two modes:
 
-- `image` — uses one shared image for the upper and lower areas. The central strip containing the project photographs is preserved. Configure `path`, `centering`, `blur_radius`, `brightness`, `color`, and `divider` in YAML. In this mode, `blur_radius` and divider width are measured in output pixels.
-- `blurred_photo` — fills the upper and lower areas with a blurred extension of each corresponding project photograph. This mode uses `blur_radius` and `brightness`; blur radius is scaled from the reference canvas.
+- `image` — uses one shared image for the upper and lower areas. The central band containing the project photographs is preserved. The YAML settings are `path`, `centering`, `blur_radius`, `brightness`, `color`, and `divider`. In this mode, `blur_radius` and divider width are measured in output pixels.
+- `blurred_photo` — fills the upper and lower areas with a blurred extension of the corresponding project photograph. It uses `blur_radius` and `brightness`; the blur radius is scaled relative to the reference canvas.
 
 The central photo band is assembled independently of the shared background. The shared-image mode then fills only the upper and lower masked areas and restores the diagonal separators.
 
-### Demonstration of additional color treatment
+### Demonstration of additional color processing
 
-The repository also demonstrates the possibility of applying additional processing to an already generated cover. The separate experimental `enhancement` tool takes a finished image and creates alternative color-treatment versions. It is not part of the standard build process and is not required to prepare a cover.
+The repository also demonstrates the possibility of applying additional processing to an already generated cover. A separate experimental tool, `enhancement`, takes a finished image and creates alternative color-treatment versions. It is not part of the standard build and is not required to prepare a cover.
 
 The tool can be run separately from the repository root:
 
@@ -100,9 +102,9 @@ The tool can be run separately from the repository root:
 python scripts/enhance-cover.py
 ```
 
-By default, `config/enhancement.yml` reads `output/hackaday-cover-1950x700.png` and writes two processed versions and a comparison image to `output/enhancement/`. The source cover is not overwritten. The `shelf-vivid` and `shelf-vivid-plus` presets demonstrate possible treatments; they are not recommended defaults or approved production settings.
+By default, `config/enhancement.yml` reads `output/hackaday-cover-1950x700.png` and writes two processed versions and a comparison image to `output/enhancement/`. The source cover is not overwritten. The `shelf-vivid` and `shelf-vivid-plus` presets demonstrate possible treatments; they are not recommended settings or approved variants.
 
-The main cover YAML configuration also contains the declarations `modules.satellite.enabled: false` and `modules.enhancement.enabled: false`. They illustrate how additional modules could be represented in the configuration, but the builder does not execute these settings. The `enhancement` tool remains a separate demonstration of optional additional processing; `satellite.py` remains an untouched archived experiment.
+The main YAML configuration also contains the declarations `modules.satellite.enabled: false` and `modules.enhancement.enabled: false`. They show how additional modules could be represented in the configuration, but the builder does not execute these settings. The `enhancement` tool remains a separate demonstration of additional processing; `satellite.py` remains an untouched archived experiment.
 
 ### Tests
 
@@ -112,28 +114,28 @@ Run the standard-library tests from the repository root:
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-The suite includes:
+The test suite includes:
 
 - panel-boundary endpoint and midpoint calculations;
-- upper and lower background masks, preservation of the central strip, and restoration of the diagonal divider;
-- successful five-panel rendering with a check of the output dimensions and representative pixels from every panel;
+- checks of the upper and lower background masks, preservation of the central band, and restoration of the diagonal separator;
+- rendering an image from five panels, with checks of the output dimensions and representative pixels from each panel;
 - enabling and disabling photo correction;
 - rejection of invalid `photo_processing` values;
-- missing photo and background paths;
-- YAML parsing errors and rejection of non-mapping configuration documents;
-- enhancement masks, layout validation, output dimensions, missing inputs, and protection of the original cover from modification.
+- checks for missing photo and background paths;
+- handling YAML parsing errors and rejecting configuration documents that are not mappings;
+- checks of additional-processing masks, layout geometry, output dimensions, missing inputs, and protection of the source cover from modification.
 
 The integration tests create temporary synthetic images and do not modify the repository's source photographs or generated cover.
 
 ### GitHub Actions
 
-`hackaday-cover.yml` runs manually from the Actions tab. It installs the project dependencies, runs the tests, builds the example cover, checks that the output is 1950×700, commits the generated PNG to `main` when it has changed, and uploads the source images and generated cover as artifacts.
+The `hackaday-cover.yml` workflow is launched manually from the Actions tab. It installs the project dependencies, runs the tests, builds the example cover, checks that the output is 1950×700, adds the generated PNG to the `main` branch if the file has changed, and uploads the source images and finished cover as artifacts.
 
-The workflow has `contents: write` permission because it publishes the generated cover to the repository. It does not replace the source photographs. The workflow was run successfully on 15 December 2026 after the expanded test suite was added. All test, build, output-verification, Git publication, and artifact-upload steps passed.
+The workflow has `contents: write` permission because it publishes the generated cover to the repository. The source photographs are not replaced. On 15 December 2026, the workflow completed successfully after the source photographs had been updated (run [#7](https://github.com/eaststandart/techlab-hackaday-cover/actions/runs/49589778193)). The test, build, output-verification, Git publication, and artifact-upload steps all succeeded.
 
 ### Preserved experiments
 
-The earlier `add-background.py`, `enhancement.py`, and `satellite.py` scripts remain preserved under `experiments/legacy/`. The background-replacement logic is represented in the main package. The optional enhancement module reuses the color-treatment algorithm from the legacy experiment, with paths and geometry taken from YAML rather than fixed constants. It remains separate from the main builder. `satellite.py` is still an archived experiment tied to one particular photograph and its manually drawn mask; it has not been modified or integrated.
+The earlier `add-background.py`, `enhancement.py`, and `satellite.py` scripts are preserved in `experiments/legacy/`. The background-replacement logic has been moved into the main package. The `enhancement` tool reuses the color-treatment algorithm from the earlier experiment, but takes paths and geometry from YAML rather than fixed constants. It remains separate from the main builder. `satellite.py` is still an archived experiment tied to one specific photograph and a manually created mask; the script has not been modified or integrated into the builder.
 
 ### ⚖️ Licensing and rights
 
@@ -146,10 +148,6 @@ The TechLab photographs included in this repository are provided solely as examp
 Third-party photographs, images, fonts, and other materials remain subject to the rights and license terms of their respective owners and are not relicensed by this repository.
 
 Please read the [LICENSE](LICENSE) before copying or adapting the project's materials.
-
-### Planned work
-
-Open tasks, reviews, and the remaining work sequence are tracked in [Issue #1](https://github.com/eaststandart/techlab-hackaday-cover/issues/1).
 
 ### 🤝 Co-authorship and contributions
 
