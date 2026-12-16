@@ -7,7 +7,7 @@
 </h1>
 
 <p align="center">
-    <i>Open-source tool for creating cover images for Hackaday projects and profile backgrounds on Hackaday.io.</i>
+    <i>An open-source Python tool for creating project covers and profile backgrounds on Hackaday.io.</i>
 </p>
 
 [Русский](README.md) | [English](README.en.md)
