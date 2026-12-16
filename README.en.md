@@ -10,7 +10,7 @@
     <i>Open-source tools for preparing cover images for Hackaday projects.</i>
 </p>
 
-[Русский](README.md) | [English](README.en.md)
+[Документация (RU)](README.md) | [Документация (EN)](README.en.md)
 
 The project grew out of a practical need: creating clear, consistent project covers from photographs of real devices. Its goal is to make this process reproducible and accessible to other Hackaday authors.
 
