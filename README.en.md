@@ -1,9 +1,9 @@
 [![GitHub Pages Status](https://img.shields.io/badge/Website-online-success.svg?style=flat-square)](https://eaststandart.github.io/)
 [![Hackaday](https://img.shields.io/badge/Hackaday-profile-orange?style=flat-square)](https://hackaday.io/eaststandart)
-[![Project License](https://img.shields.io/github/license/eaststandart/techlab-hackaday-cover?label=License&style=flat-square&color=teal)](LICENSE)
+[![Project License](https://img.shields.io/github/license/eaststandart/eastlab-hackaday-cover?label=License&style=flat-square&color=teal)](LICENSE)
 
 <h1 align="center">
-    TechLab Hackaday Cover
+    EastLab Hackaday Cover
 </h1>
 
 <p align="center">
@@ -27,7 +27,7 @@ A separate demonstration tool shows how additional processing can be applied to 
 ### 📂 Repository structure
 
 <pre>
-[techlab-hackaday-cover]
+[eastlab-hackaday-cover]
 ├── 📂 <a href=".github/workflows/">.github/workflows/</a>              # GitHub Actions workflows
 ├── 📂 <a href="assets/">assets/</a>
 │   ├── 📂 <a href="assets/source/">source/</a>                     # Source photographs used to build the cover
@@ -133,7 +133,7 @@ The integration tests create temporary synthetic images and do not modify the re
 
 The `hackaday-cover.yml` workflow is launched manually from the Actions tab. It installs the project dependencies, runs the tests, builds the example cover, checks that the output is 1950×700, adds the generated PNG to the `main` branch if the file has changed, and uploads the source images and finished cover as artifacts.
 
-The workflow has `contents: write` permission because it publishes the generated cover to the repository. The source photographs are not replaced. On 15 December 2026, the workflow completed successfully after the source photographs had been updated (run [#7](https://github.com/eaststandart/techlab-hackaday-cover/actions/runs/49589778193)). The test, build, output-verification, Git publication, and artifact-upload steps all succeeded.
+The workflow has `contents: write` permission because it publishes the generated cover to the repository. The source photographs are not replaced. On 15 December 2026, the workflow completed successfully after the source photographs had been updated (run [#7](https://github.com/eaststandart/eastlab-hackaday-cover/actions/runs/49589778193)). The test, build, output-verification, Git publication, and artifact-upload steps all succeeded.
 
 ### Preserved experiments
 
@@ -145,7 +145,7 @@ The original source code, documentation, configuration files, and other original
 
 Users are free to use the project tools to create their own Hackaday covers, including covers made from their own photographs. Each user is responsible for ensuring that they have the necessary rights to the images and other source materials they use.
 
-The TechLab photographs included in this repository, along with images created from them, are provided solely as examples to demonstrate how the tools work. They are not provided for use in other users' projects and are not licensed under CC BY 4.0.
+The EastLab photographs included in this repository, along with images created from them, are provided solely as examples to demonstrate how the tools work. They are not provided for use in other users' projects and are not licensed under CC BY 4.0.
 
 Third-party photographs, images, fonts, and other materials remain subject to the rights and license terms of their respective owners and are not relicensed by this repository.
 
@@ -155,7 +155,7 @@ Please read the [LICENSE](LICENSE) before copying or adapting the project's mate
 
 We welcome collaboration and contributions to the project. Bug reports, suggestions for improving the tools and documentation, ideas for new features, and reusable configuration examples that may help other users are all welcome.
 
-You can describe an issue or proposal in [Issues](https://github.com/eaststandart/techlab-hackaday-cover/issues), or suggest a change through a [Pull Request](https://github.com/eaststandart/techlab-hackaday-cover/pulls).
+You can describe an issue or proposal in [Issues](https://github.com/eaststandart/eastlab-hackaday-cover/issues), or suggest a change through a [Pull Request](https://github.com/eaststandart/eastlab-hackaday-cover/pulls).
 
 If you use the project tools to create your own covers and find ways to make the workflow more convenient or reliable, we would be glad to hear about your experience.
 
