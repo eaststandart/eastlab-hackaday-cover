@@ -55,7 +55,7 @@ The tests use temporary synthetic images and should not modify the repository's 
 
 ## Verification status
 
-The dependency-installation, build, and test commands have been checked against the current project structure, CLI, and GitHub Actions workflow. The primary build and test workflow was successfully run on 15 December 2026 ([run #6](https://github.com/eaststandart/techlab-hackaday-cover/actions/runs/49571672677)).
+The dependency-installation, build, and test commands have been checked against the current project structure, CLI, and GitHub Actions workflow. The primary build and test workflow was successfully run on 15 December 2026 ([run #6](https://github.com/eaststandart/eastlab-hackaday-cover/actions/runs/49571672677)).
 
 However, this guide has not been executed end to end in a separate clean environment outside GitHub Actions. Local reproducibility on an independent machine therefore remains unverified.
 
