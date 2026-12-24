@@ -159,4 +159,4 @@ You can describe an issue or proposal in [Issues](https://github.com/eaststandar
 
 If you use the project tools to create your own covers and find ways to make the workflow more convenient or reliable, we would be glad to hear about your experience.
 
-Contributions and ideas are welcome as the project develops.
+**Contributions and ideas are welcome as the project develops!**
