@@ -1,7 +1,7 @@
 # ==============================================================================
 # @module  enhancement.yml
-# @about   Optional post-processing configuration.
-# @purpose Defines the input cover, output directory, and enhancement presets.
+# @about   Дополнительная обработка готовой обложки.
+# @purpose Определяет исходную обложку, каталог результатов и наборы улучшений.
 # @author  EastLab
 # @version 1.0.0
 # ==============================================================================
