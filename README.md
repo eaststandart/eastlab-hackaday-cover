@@ -3,7 +3,7 @@
 [![Лицензия проекта](https://img.shields.io/github/license/eaststandart/eastlab-hackaday-cover?label=Лицензия&style=flat-square&color=teal)](LICENSE)
 
 <h1 align="center">
-    EastLab Hackaday CoveR
+    EastLab Hackaday Cover
 </h1>
 
 <p align="center">
