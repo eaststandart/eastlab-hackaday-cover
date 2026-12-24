@@ -55,7 +55,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 ## Статус проверки инструкции
 
-Команды установки зависимостей, сборки и запуска тестов сверены с текущей структурой проекта, CLI и workflow GitHub Actions. Основной сценарий сборки и тестирования подтверждён успешным запуском workflow GitHub Actions от 15 декабря 2026 года ([run №6](https://github.com/eaststandart/techlab-hackaday-cover/actions/runs/49571672677)).
+Команды установки зависимостей, сборки и запуска тестов сверены с текущей структурой проекта, CLI и workflow GitHub Actions. Основной сценарий сборки и тестирования подтверждён успешным запуском workflow GitHub Actions от 15 декабря 2026 года ([run №6](https://github.com/eaststandart/eastlab-hackaday-cover/actions/runs/49571672677)).
 
 При этом полный запуск этой инструкции в отдельном независимом чистом окружении вне GitHub Actions не выполнялся. Поэтому локальная воспроизводимость на независимой машине пока не подтверждена.
 
