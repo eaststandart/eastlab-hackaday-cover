@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Изолированный тест обработки фотографии спутника для обложки Hackaday."""
+"""
+@module  satellite.py
+@about   Модуль экспериментальной обработки фотографии спутника.
+@purpose Изолированная проверка вариантов обработки фотографии спутника для фонового оформления обложки Hackaday.
+@author  EastLab
+@version 1.0.0
+"""
 
 from pathlib import Path
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps, ImageDraw, ImageChops

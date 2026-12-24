@@ -1,3 +1,13 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+@module  test_layout.py
+@about   Тесты геометрии компоновки обложки.
+@purpose Проверка расчёта координат границ диагональных фотопанелей.
+@author  EastLab
+@version 1.0.0
+"""
+
 import unittest
 
 from hackaday_cover.layout import boundary_at

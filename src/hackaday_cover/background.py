@@ -1,4 +1,12 @@
-"""Background rendering for Hackaday cover images."""
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+@module  background.py
+@about   Модуль обработки фоновых областей обложки.
+@purpose Формирование фоновых областей обложки с использованием подготовленного изображения.
+@author  EastLab
+@version 1.0.0
+"""
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 

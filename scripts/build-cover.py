@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Command-line entry point for the Hackaday cover builder."""
+# -*- coding: utf-8 -*-
+"""
+@module  build-cover.py
+@about   Командный интерфейс сборки обложки Hackaday.
+@purpose Запуск сборщика обложки из конфигурационного файла.
+@author  EastLab
+@version 1.0.0
+"""
 
 import sys
 from pathlib import Path

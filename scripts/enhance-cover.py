@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Command-line entry point for optional Hackaday cover enhancement."""
+# -*- coding: utf-8 -*-
+"""
+@module  enhance-cover.py
+@about   Командный интерфейс дополнительной обработки обложки Hackaday.
+@purpose Запуск необязательного этапа усиления цветопередачи готовой обложки.
+@author  EastLab
+@version 1.0.0
+"""
 
 import sys
 from pathlib import Path

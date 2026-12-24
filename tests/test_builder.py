@@ -1,4 +1,12 @@
-"""Integration tests for the YAML-driven cover builder and background masks."""
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+@module  test_builder.py
+@about   Тесты сборщика обложки Hackaday.
+@purpose Проверка сборки обложки, загрузки конфигурации и формирования фоновых масок.
+@author  EastLab
+@version 1.0.0
+"""
 
 import tempfile
 import unittest

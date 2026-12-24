@@ -1,4 +1,12 @@
-"""Optional vivid color treatment for an already-built Hackaday cover."""
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+@module  enhancement.py
+@about   Модуль дополнительной обработки обложки Hackaday.
+@purpose Применение настраиваемых вариантов цветовой и тональной обработки готовой обложки.
+@author  EastLab
+@version 1.0.0
+"""
 
 import argparse
 from pathlib import Path

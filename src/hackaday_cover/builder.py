@@ -1,4 +1,12 @@
-"""YAML-driven Hackaday cover builder."""
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+@module  builder.py
+@about   Модуль сборки обложки Hackaday.
+@purpose Загрузка конфигурации, подготовка фотографий и сборка итогового изображения обложки.
+@author  EastLab
+@version 1.0.0
+"""
 
 import argparse
 from pathlib import Path

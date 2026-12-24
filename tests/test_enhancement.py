@@ -1,4 +1,12 @@
-"""Tests for the optional enhancement tool."""
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+@module  test_enhancement.py
+@about   Тесты дополнительной обработки обложки.
+@purpose Проверка вариантов цветовой обработки и формирования масок.
+@author  EastLab
+@version 1.0.0
+"""
 
 import tempfile
 import unittest
