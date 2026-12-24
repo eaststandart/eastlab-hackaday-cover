@@ -1,7 +1,7 @@
 # ==============================================================================
 # @module  five-photo-image-background.yml
-# @about   Example five-photo cover with a shared image background.
-# @purpose Shows how to configure a cover using one image across background areas.
+# @about   Пример обложки из пяти фотографий с общим фоновым изображением.
+# @purpose Показывает настройку обложки с одним общим изображением в фоновых областях.
 # @author  EastLab
 # @version 1.0.0
 # ==============================================================================
