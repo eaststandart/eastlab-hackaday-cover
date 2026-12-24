@@ -1,3 +1,11 @@
+# ==============================================================================
+# @module  example-cover.yml
+# @about   Example configuration for a five-photo Hackaday cover.
+# @purpose Defines the output, canvas, layout, background, and source photographs.
+# @author  EastLab
+# @version 1.0.0
+# ==============================================================================
+
 # Example configuration for a 1950x700 five-photo Hackaday cover.
 # All paths are relative to the repository root.
 
