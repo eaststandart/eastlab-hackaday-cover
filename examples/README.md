@@ -1,6 +1,6 @@
 # Reusable YAML examples
 
-This directory contains generic configuration examples for a five-photo cover. They use placeholder image paths and do not include photographs or backgrounds from TechLab.
+This directory contains generic configuration examples for a five-photo cover. They use placeholder image paths and do not include photographs or backgrounds from EastLab.
 
 ## Available configurations
 
@@ -21,4 +21,4 @@ python scripts/build-cover.py --config examples/configs/five-photo-image-backgro
 
 The example files preserve the established five-panel geometry. They are starting points, not ready-to-run configurations: the placeholder images must be supplied by the user.
 
-See the [YAML configuration reference](../docs/configuration.md) for all settings and supported background modes. For local dependency installation and build instructions, see the [local build guide](../docs/local-build.md). The project-specific working example remains in [config/example-cover.yml](../config/example-cover.yml). Its photographs and background are included to demonstrate the current TechLab composition; check image rights before redistributing or reusing them.
+See the [YAML configuration reference](../docs/configuration.md) for all settings and supported background modes. For local dependency installation and build instructions, see the [local build guide](../docs/local-build.md). The project-specific working example remains in [config/example-cover.yml](../config/example-cover.yml). Its photographs and background are included to demonstrate the current EastLab composition; check image rights before redistributing or reusing them.
