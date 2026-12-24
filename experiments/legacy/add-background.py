@@ -1,26 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-@module  hackaday-cover.py
+@module  add-background.py
 @about   Модуль обработки фоновых областей обложки Hackaday.
-@purpose Принимает базовый коллаж 1950x700 px, заменяет верхнюю и нижнюю фоновые области изображением мастерской из assets/background/bkg.jpg, сохраняя центральную полосу фотографий без изменений.
+@purpose Замена верхней и нижней фоновых областей коллажа изображением мастерской с сохранением центральной полосы фотографий без изменений.
 @author  EastLab
 @version 1.4.0
-
-Запуск из корня репозитория:
-    python _actions/hackaday-cover/build/add-background.py
-
-Требуется:
-    python -m pip install pillow
-
-Вход:
-    hackaday-cover-1950x700.png
-
-Выход:
-    output/hackaday-cover-1950x700.png
-
-Центральная полоса с фотографиями остаётся неизменной; верхняя и нижняя
-области заполняются размытым фоном из bkg.jpg.
 """
 
 from pathlib import Path
